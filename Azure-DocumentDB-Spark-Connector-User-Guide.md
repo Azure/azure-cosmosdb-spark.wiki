@@ -33,6 +33,14 @@ The data flow is as follows:
 
 The important call out is that communication between Spark and DocumentDB is limited to the Spark master node and DocumentDB gateway nodes.  The queries will go as fast as the transport layer is between these two nodes.
 
+### Installing pyDocumentDB
+You can install `pyDocumentDB` on your driver node using `pip`, i.e:
+
+```
+pip install pyDocumentDB
+```
+
+
 ### Connecting Spark to DocumentDB via pyDocumentDB 
 But in return for the simplicity of the communication transport, executing a query from Spark to DocumentDB using `pyDocumentDB` is relatively simple.
 
