@@ -135,4 +135,14 @@ or if you want to execute the jar without dependencies:
 spark-shell --master $master --jars /$location/azure-documentdb-spark-0.0.1.jar,/$location/azure-documentdb-1.9.6.jar
 ```
 
+If you are using a notebook service such as Azure HDInsight Jupyter notebook service, you can use the `spark magic` commands:
+
+```
+%%configure
+{ "jars": ["wasb:///example/jars/azure-documentdb-1.9.6.jar","wasb:///example/jars/azure-documentdb-spark-0.0.1.jar"],
+  "conf": {
+    "spark.jars.excludes": "org.scala-lang:scala-reflect"
+   }
+}
+```
 
