@@ -23,7 +23,7 @@ There will be two approaches for connectivity between Apache Spark and Azure Doc
 ## pyDocumentDB
 The current [`pyDocumentDB SDK`](https://github.com/Azure/azure-documentdb-python) allows us to connect `Spark` to `DocumentDB` via the following diagram flow.
 
-![Spark to DocumentDB Data Flow via pyDocumentDB](https://raw.githubusercontent.com/Azure/azure-documentdb-spark/master/docs/images/Azure-DocumentDB-Spark_pyDocumentDB.png)
+![Spark to DocumentDB Data Flow via pyDocumentDB](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/Azure-DocumentDB-Spark_pyDocumentDB.png)
 
 The data flow is as follows:
 
