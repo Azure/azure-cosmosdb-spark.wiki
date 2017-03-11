@@ -28,6 +28,9 @@ While Azure DocumentDB has aggregations (`SUM`, `MIN`, `MAX`, `COUNT`, `SUM` and
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/9.%20Median%20Delay%20Graph.png" width=600>
 
 ## Push-down Predicate Filtering
+As noted in the following animated gif, the queries from Apache Spark will push down predicts to Azure DocumentDB and take advantage that DocumentDB indexes every attribute by default.
+
+![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/scenarios/Pushdown%20Predicates.gif)
 
 
 ## Blazing Fast IoT Scenarios
