@@ -20,3 +20,16 @@ There will be two approaches for connectivity between Apache Spark and Azure Doc
 - Using `pyDocumentDB` ([Azure DocumentDB Python SDK](https://github.com/Azure/azure-documentdb-python))
 - Create a Java-based Spark-DocumentDB connector based utilizing the [Azure DocumentDB Java SDK](https://github.com/Azure/azure-documentdb-java).
 
+## pyDocumentDB
+The current [`pyDocumentDB SDK`](https://github.com/Azure/azure-documentdb-python) allows us to connect `Spark` to `DocumentDB` via the following diagram flow.
+
+![Spark to DocumentDB Data Flow via pyDocumentDB](https://raw.githubusercontent.com/Azure/azure-documentdb-spark/master/docs/images/Azure-DocumentDB-Spark_pyDocumentDB.png)
+
+The data flow is as follows:
+
+1. Connection is made from Spark master node to DocumentDB gateway node via `pyDocumentDB`.  Note, user only specifies Spark and DocumentDB connections, the fact that it connects to the respective master and gateway nodes is transparent to the user.
+2. Query is made against DocuemntDB (via the gateway node) where the query subsequently runs the query against the collection's partitions in the data nodes.   The response for those queries is sent back to the gateway node and that resultset is returned to Spark master node.
+3. Any subsequent queries (e.g. against a Spark DataFrame) is sent to the Spark worker nodes for processing.
+
+The important call out is that communication between Spark and DocumentDB is limited to the Spark master node and DocumentDB gateway nodes.  The queries will go as fast as the transport layer is between these two nodes.
+
