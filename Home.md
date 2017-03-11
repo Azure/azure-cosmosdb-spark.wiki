@@ -32,6 +32,8 @@ order by percentile_approx(delay, 0.5)
 ```
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/9.%20Median%20Delay%20Graph.png" width=600>
 
+.
+
 ## Push-down Predicate Filtering
 As noted in the following animated gif, the queries from Apache Spark will push down predicts to Azure DocumentDB and take advantage that DocumentDB indexes every attribute by default.
 
@@ -43,13 +45,25 @@ For example, if you only want to ask for the flights departing from Seattle (SEA
 * As all attributes within Azure DocumentDB are automatically indexed, only the flights pertaining to Seattle will be returned to the Spark worker nodes quickly.
 * This way as you perform your Data Sciences work, you will only transfer the data you need.
 
+. 
+
 ## Blazing Fast IoT Scenarios
 
-
+Azure DocumentDB is designed for high-throughput, low-latency IoT environments.  The animated GIF below refers to the a flights scenario.
+ 
 ![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/scenarios/Blazing%20Fast%20IoT.gif)
 
+Together, you can:
+
+* Handle high throughput of concurrent alerts (e.g. weather, flight information, global safety alerts, etc.)
+* Send this information downstream for device notifications, RESTful services, etc. (e.g. alert on your phone of an impending flight delay) including the use of change feed
+* At the same time, as you are building up ML models against your data, you can also make sense of the latest information
 
 ## Updateable Columns
 
+Related to the above noted blazing fast IoT scenarios, let's dive into *updateable columns*:
+
 ![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/scenarios/Updateable%20Columns.gif)
 
+As the new piece of information comes in (e.g. the flight delay has changed from 5 min to 30 min), you want to be able to quickly re-run your ML models to reflect this newest information.  For example, you can predict the impact of the 30min for all of the downstream flights.  This event can be quickly initiated via the [Azure DocumentDB Change Feed](https://docs.microsoft.com/en-us/azure/documentdb/documentdb-change-feed) to refresh your ML models.
+  
