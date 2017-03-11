@@ -33,3 +33,68 @@ The data flow is as follows:
 
 The important call out is that communication between Spark and DocumentDB is limited to the Spark master node and DocumentDB gateway nodes.  The queries will go as fast as the transport layer is between these two nodes.
 
+### Connecting Spark to DocumentDB via pyDocumentDB 
+But in return for the simplicity of the communication transport, executing a query from Spark to DocumentDB using `pyDocumentDB` is relatively simple.
+
+Below is a code snippet on how to use `pyDocumentDB` within a Spark context.
+
+```
+# Import Necessary Libraries
+import pydocumentdb
+from pydocumentdb import document_client
+from pydocumentdb import documents
+import datetime
+
+# Configuring the connection policy (allowing for endpoint discovery)
+connectionPolicy = documents.ConnectionPolicy()
+connectionPolicy.EnableEndpointDiscovery 
+connectionPolicy.PreferredLocations = ["West US", "East US 2", "Southeast Asia", "Western Europe","Canada Central"]
+#connectionPolicy.PreferredLocations = ["Southeast Asia", "Western Europe","Canada Central", "West US", "East US 2"]
+
+
+# Set keys to connect to DocumentDB 
+masterKey = 'le1n99i1w5l7uvokJs3RT5ZAH8dc3ql7lx2CG0h0kK4lVWPkQnwpRLyAN0nwS1z4Cyd1lJgvGUfMWR3v8vkXKA==' 
+host = 'https://doctorwho.documents.azure.com:443/'
+client = document_client.DocumentClient(host, {'masterKey': masterKey}, connectionPolicy)
+```
+
+As noted in the code snippet:
+
+* The DocumentDB python SDK contains the all the necessary connection parameters including the preferred locations (i.e. choosing which read replica in what priority order).
+*  Just impport the necessary libraires and configure your `masterKey` and `host` to create the DocumentDB *client* (`pydocumentdb.document_client`).
+
+
+### Executing Spark Queries via pyDocumentDB
+Below are a couple of examples using the above `DocumentDB` instance via the specified `read-only` keys.  This code snippet below connects to the `airports.codes` collection (in the DoctorWho account as specified earlier) running a query to extract the airport cities in Washington state. 
+
+```
+# Configure Database and Collections
+databaseId = 'airports'
+collectionId = 'codes'
+
+# Configurations the DocumentDB client will use to connect to the database and collection
+dbLink = 'dbs/' + databaseId
+collLink = dbLink + '/colls/' + collectionId
+
+
+# Set query parameter
+query = "SELECT c.City FROM c WHERE c.State='WA'"
+
+# Query documents
+query = client.QueryDocuments(collLink, query, options=None, partition_key=None)
+
+# Query for partitioned collections
+# query = client.QueryDocuments(collLink, query, options= { 'enableCrossPartitionQuery': True }, partition_key=None)
+
+# Push into list `elements`
+elements = list(query)
+```
+
+Once the query has been executed via `query`, the result is a `query_iterable.QueryIterable` that is converted into a Python list. A Python list can be easily converted into a Spark DataFrame using the code below.
+
+```
+# Create `df` Spark DataFrame from `elements` Python list
+df = spark.createDataFrame(elements)
+```
+
+
