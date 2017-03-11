@@ -18,6 +18,7 @@ Common scenarios to use Apache Spark and DocumentDB together include:
 * Blazing Fast IoT Scenarios
 * Updateable Columns
 
+Below are more details surrounding the scenario; if you're ready to use `azure-documentdb-spark`, please refer to the [Azure DocumentDB Spark Connector User Guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-DocumentDB-Spark-Connector-User-Guide).
 
 ### Distributed Aggregations and Analytics
 
