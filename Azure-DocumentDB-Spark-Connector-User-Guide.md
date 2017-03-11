@@ -4,8 +4,10 @@ Apache Spark to Azure DocumentDB accelerates your ability to solve your fast mov
 
 > This package is highly experimental and is provided as a technical preview only.
 
+
 Officially supported versions:
-|           | Version |
+
+| ...       | Version |
 | --------- | ------- |
 | Apache Spark     | 2.0+    |
 | Scala     | 2.11    |
