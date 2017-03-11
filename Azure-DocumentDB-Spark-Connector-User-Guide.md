@@ -127,6 +127,12 @@ The data flow is as follows:
 
 The important call out is that communication between Spark and DocumentDB is significantly faster because the data movement is between the Spark worker nodes and the DocumentDB data nodes (partitions).
 
+### Building the Azure DocumentDB Spark Connector
+Currently, this connector project uses maven so to build without dependencies, you can run:
+```
+mvn clean package
+```
+You can also download the latest versions of the jar within the *releases* folder.
 
 ### Including the Azure DocumentDB Spark JAR
 Prior to executing any code, you will first need to include the Azure DocumentDB Spark JAR.  If you are using the `spark-shell`, then you can include the JAR using the `--jars` option.  
