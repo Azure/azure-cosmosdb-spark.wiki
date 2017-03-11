@@ -64,7 +64,7 @@ As noted in the code snippet:
 
 
 ### Executing Spark Queries via pyDocumentDB
-Below are a couple of examples using the above `DocumentDB` instance via the specified `read-only` keys.  This code snippet below connects to the `airports.codes` collection (in the DoctorWho account as specified earlier) running a query to extract the airport cities in Washington state. 
+Below is an examples using the above `DocumentDB` instance via the specified `read-only` keys.  This code snippet below connects to the `airports.codes` collection (in the DoctorWho account as specified earlier) running a query to extract the airport cities in Washington state. 
 
 ```
 # Configure Database and Collections
@@ -77,10 +77,10 @@ collLink = dbLink + '/colls/' + collectionId
 
 
 # Set query parameter
-query = "SELECT c.City FROM c WHERE c.State='WA'"
+querystr = "SELECT c.City FROM c WHERE c.State='WA'"
 
 # Query documents
-query = client.QueryDocuments(collLink, query, options=None, partition_key=None)
+query = client.QueryDocuments(collLink, querystr, options=None, partition_key=None)
 
 # Query for partitioned collections
 # query = client.QueryDocuments(collLink, query, options= { 'enableCrossPartitionQuery': True }, partition_key=None)
@@ -146,3 +146,56 @@ If you are using a notebook service such as Azure HDInsight Jupyter notebook ser
 }
 ```
 
+### Connecting Spark to DocumentDB via the azure-documentdb-spark
+While the communication transport is a little more complicated, executing a query from Spark to DocumentDB using `azure-documentdb-spark` is significantly faster.
+
+Below is a code snippet on how to use `azure-documentdb-spark` within a Spark context.
+
+```
+// Import Necessary Libraries
+import org.joda.time._
+import org.joda.time.format._
+import com.microsoft.azure.documentdb.spark.schema._
+import com.microsoft.azure.documentdb.spark._
+import com.microsoft.azure.documentdb.spark.config.Config
+val readConfig2 = Config(Map("Endpoint" -> "https://doctorwho.documents.azure.com:443/",
+"Masterkey" -> "le1n99i1w5l7uvokJs3RT5ZAH8dc3ql7lx2CG0h0kK4lVWPkQnwpRLyAN0nwS1z4Cyd1lJgvGUfMWR3v8vkXKA==",
+"Database" -> "DepartureDelays",
+"preferredRegions" -> "Central US;East US2;",
+"Collection" -> "flights_pcoll", 
+"SamplingRatio" -> "1.0"))
+ 
+// Create collection connection 
+val coll = spark.sqlContext.read.DocumentDB(readConfig2)
+coll.createOrReplaceTempView("c")
+```
+
+As noted in the code snippet:
+
+- `azure-documentdb-spark` contains the all the necessary connection parameters including the preferred locations (i.e. choosing which read replica in what priority order).
+- Just import the necessary libraries and configure your masterKey and host to create the DocumentDB client.
+
+### Executing Spark Queries via pyDocumentDB
+
+Below is an example using the above DocumentDB instance via the specified read-only keys. This code snippet below connects to the DepartureDelays.flights_pcoll collection (in the DoctorWho account as specified earlier) running a query to extract the flight delay information of flights departing from Seattle.
+
+```
+// Queries
+var query = "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.origin = 'SEA'"
+
+// Run DF query (count)
+df.count()
+
+// Run DF query (show)
+df.show()
+```
+
+### Scenarios
+
+Connecting Spark to DocumentDB using `azure-documentdb-spark` are typically for scenarios where:
+
+* You want to use Scala (we will update it to include a Python wrapper as noted in [Issue 3: Add Python wrapper and examples](https://github.com/Azure/azure-documentdb-spark/issues/3)
+* You have a large amount of data to transfer between Apache Spark and DocumentDB
+
+
+To give you an idea of the query performance difference, please refer to [Query Test Runs](https://github.com/Azure/azure-documentdb-spark/wiki/Query-Test-Runs) in this wiki.
