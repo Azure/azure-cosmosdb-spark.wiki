@@ -21,10 +21,15 @@ Common scenarios to use Apache Spark and DocumentDB together include:
 Below are more details surrounding the scenario; if you're ready to use `azure-documentdb-spark`, please refer to the [Azure DocumentDB Spark Connector User Guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-DocumentDB-Spark-Connector-User-Guide).
 
 ## Distributed Aggregations and Analytics
-While Azure DocumentDB has aggregations (`SUM`, `MIN`, `MAX`, `COUNT`, `SUM` and working on `GROUP BY`, `DISTINCT`, etc.), connecting Apache Spark to DocumentDB allows you to easily and quickly perform distributed aggregations which is important for larger implementations.  For example, below is a screenshot of executing a distributed `MEDIAN` calculation using Apache Spark's `PERCENTILE_APPROX` function.
+While Azure DocumentDB has aggregations (`SUM`, `MIN`, `MAX`, `COUNT`, `SUM` and working on `GROUP BY`, `DISTINCT`, etc.), connecting Apache Spark to DocumentDB allows you to easily and quickly perform distributed aggregations which is important for larger implementations.  For example, below is a screenshot of calculating a distributed `MEDIAN` calculation using Apache Spark's `PERCENTILE_APPROX` function.
 
-<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/8.%20Median%20Delay.png" width=600>
-
+```
+select destination, percentile_approx(delay, 0.5) as median_delay 
+from df 
+where delay < 0 
+group by destination 
+order by percentile_approx(delay, 0.5)
+```
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/9.%20Median%20Delay%20Graph.png" width=600>
 
 ## Push-down Predicate Filtering
