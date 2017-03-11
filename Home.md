@@ -6,12 +6,12 @@ This wiki contains the following resources for your reference:
 * Aggregations Examples
 * GraphFrames Example
 
-## Introduction
+# Introduction
 This project provides a client library that allows Azure DocumentDB to act as an input source or output sink for Spark jobs. Fast connectivity between Apache Spark and Azure DocumentDB accelerates your ability to solve your fast moving Data Sciences problems where your data can be quickly persisted and retrieved using Azure DocumentDB. With the Spark to DocumentDB connector, you can more easily solve scenarios including (but not limited to) blazing fast IoT scenarios, update-able columns when performing analytics, push-down predicate filtering, and performing advanced analytics to data sciences against your fast changing data against a geo-replicated managed document store with guaranteed SLAs for consistency, availability, low latency, and throughput.
 
 > This package is highly experimental and is provided as a technical preview only.
 
-## Common Scenarios
+# Common Scenarios
 Common scenarios to use Apache Spark and DocumentDB together include:
 * Distributed Aggregations and Analytics
 * Push-down Predicate Filtering
@@ -20,20 +20,20 @@ Common scenarios to use Apache Spark and DocumentDB together include:
 
 Below are more details surrounding the scenario; if you're ready to use `azure-documentdb-spark`, please refer to the [Azure DocumentDB Spark Connector User Guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-DocumentDB-Spark-Connector-User-Guide).
 
-### Distributed Aggregations and Analytics
+## Distributed Aggregations and Analytics
 While Azure DocumentDB has aggregations (`SUM`, `MIN`, `MAX`, `COUNT`, `SUM` and working on `GROUP BY`, `DISTINCT`, etc.), connecting Apache Spark to DocumentDB allows you to easily and quickly perform distributed aggregations which is important for larger implementations.  For example, below is a screenshot of executing a distributed `MEDIAN` calculation using Apache Spark's `PERCENTILE_APPROX` function.
 
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/8.%20Median%20Delay.png" width=600>
 
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/9.%20Median%20Delay%20Graph.png" width=600>
 
-### Push-down Predicate Filtering
+## Push-down Predicate Filtering
 
 
-### Blazing Fast IoT Scenarios
+## Blazing Fast IoT Scenarios
 
 
-### Updateable Columns
+## Updateable Columns
 
 
 
