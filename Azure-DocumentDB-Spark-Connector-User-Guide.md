@@ -158,6 +158,8 @@ import org.joda.time.format._
 import com.microsoft.azure.documentdb.spark.schema._
 import com.microsoft.azure.documentdb.spark._
 import com.microsoft.azure.documentdb.spark.config.Config
+
+// Configure connection to your collection
 val readConfig2 = Config(Map("Endpoint" -> "https://doctorwho.documents.azure.com:443/",
 "Masterkey" -> "le1n99i1w5l7uvokJs3RT5ZAH8dc3ql7lx2CG0h0kK4lVWPkQnwpRLyAN0nwS1z4Cyd1lJgvGUfMWR3v8vkXKA==",
 "Database" -> "DepartureDelays",
