@@ -186,13 +186,14 @@ As noted in the code snippet:
 - `azure-documentdb-spark` contains the all the necessary connection parameters including the preferred locations (i.e. choosing which read replica in what priority order).
 - Just import the necessary libraries and configure your masterKey and host to create the DocumentDB client.
 
-### Executing Spark Queries via pyDocumentDB
+### Executing Spark Queries via azure-documentdb-spark
 
 Below is an example using the above DocumentDB instance via the specified read-only keys. This code snippet below connects to the DepartureDelays.flights_pcoll collection (in the DoctorWho account as specified earlier) running a query to extract the flight delay information of flights departing from Seattle.
 
 ```
 // Queries
 var query = "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.origin = 'SEA'"
+val df = spark.sql(query)
 
 // Run DF query (count)
 df.count()
