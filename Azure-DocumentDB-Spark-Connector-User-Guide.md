@@ -48,8 +48,7 @@ import datetime
 # Configuring the connection policy (allowing for endpoint discovery)
 connectionPolicy = documents.ConnectionPolicy()
 connectionPolicy.EnableEndpointDiscovery 
-connectionPolicy.PreferredLocations = ["West US", "East US 2", "Southeast Asia", "Western Europe","Canada Central"]
-#connectionPolicy.PreferredLocations = ["Southeast Asia", "Western Europe","Canada Central", "West US", "East US 2"]
+connectionPolicy.PreferredLocations = ["Central US", "East US 2", "Southeast Asia", "Western Europe","Canada Central"]
 
 
 # Set keys to connect to DocumentDB 
@@ -61,7 +60,7 @@ client = document_client.DocumentClient(host, {'masterKey': masterKey}, connecti
 As noted in the code snippet:
 
 * The DocumentDB python SDK contains the all the necessary connection parameters including the preferred locations (i.e. choosing which read replica in what priority order).
-*  Just impport the necessary libraires and configure your `masterKey` and `host` to create the DocumentDB *client* (`pydocumentdb.document_client`).
+*  Just import the necessary libraries and configure your `masterKey` and `host` to create the DocumentDB *client* (`pydocumentdb.document_client`).
 
 
 ### Executing Spark Queries via pyDocumentDB
@@ -96,5 +95,28 @@ Once the query has been executed via `query`, the result is a `query_iterable.Qu
 # Create `df` Spark DataFrame from `elements` Python list
 df = spark.createDataFrame(elements)
 ```
+
+### Scenarios
+Connecting Spark to DocumentDB using `pyDocumentDB` are typically for scenarios where:
+
+* You want to use `python`
+* You are returning a relatively small resultset from DocumentDB to Spark.  Note, the underlying dataset within DocumentDB can be quite large.  It is more that you are applying filters - i.e. running predicate filters - against your DocumentDB source.  
+
+.
+
+## Spark to DocumentDB Connector
+
+> IMPORTANT: This experimental connector is in public preview
+
+The Spark to DocumentDB connector that will utilize the [Azure DocumentDB Java SDK](https://github.com/Azure/azure-documentdb-java) will utilize the following flow:
+
+![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/Azure-DocumentDB-Spark_Connector.png)
+
+The data flow is as follows:
+
+1. Connection is made from Spark master node to DocumentDB gateway node to obtain the partition map.  Note, user only specifies Spark and DocumentDB connections, the fact that it connects to the respective master and gateway nodes is transparent to the user.
+2. This information is provided back to the Spark master node.  At this point, we should be able to parse the query to determine which partitions (and their locations) within DocumentDB we need to access.
+3. This information is transmitted to the Spark worker nodes ...
+4. Thus allowing the Spark worker nodes to connect directly to the DocumentDB partitions directly to extract the data that is needed and bring the data back to the Spark partitions within the Spark worker nodes.
 
 
