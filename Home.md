@@ -12,3 +12,23 @@ This project provides a client library that allows Azure DocumentDB to act as an
 > This package is highly experimental and is provided as a technical preview only.
 
 ## Common Scenarios
+Common scenarios to use Apache Spark and DocumentDB together include:
+* Distributed Aggregations and Analytics
+* Push-down Predicate Filtering
+* Blazing Fast IoT Scenarios
+* Updateable Columns
+
+
+### Distributed Aggregations and Analytics
+
+
+### Push-down Predicate Filtering
+
+
+### Blazing Fast IoT Scenarios
+
+
+### Updateable Columns
+
+
+
