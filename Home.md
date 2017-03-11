@@ -37,11 +37,19 @@ As noted in the following animated gif, the queries from Apache Spark will push 
 
 ![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/scenarios/Pushdown%20Predicates.gif)
 
+For example, if you only want to ask for the flights departing from Seattle (SEA), `azure-documentdb-spark` will:
+
+* Send the query to Azure DocumentDB 
+* As all attributes within Azure DocumentDB are automatically indexed, only the flights pertaining to Seattle will be returned to the Spark worker nodes quickly.
+* This way as you perform your Data Sciences work, you will only transfer the data you need.
 
 ## Blazing Fast IoT Scenarios
 
 
+![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/scenarios/Blazing%20Fast%20IoT.gif)
+
+
 ## Updateable Columns
 
-
+![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/scenarios/Updateable%20Columns.gif)
 
