@@ -154,6 +154,9 @@ If you are using a notebook service such as Azure HDInsight Jupyter notebook ser
 }
 ```
 
+The `jars` command allows you to include the two jars needed for `azure-documentdb-spark` (itself and the Azure DocumentDB Java SDK) and excludes `scala-reflect` so it does not interfere with the Livy calls made (Jupyter notebook > Livy > Spark).
+
+
 ### Connecting Spark to DocumentDB via the azure-documentdb-spark
 While the communication transport is a little more complicated, executing a query from Spark to DocumentDB using `azure-documentdb-spark` is significantly faster.
 
