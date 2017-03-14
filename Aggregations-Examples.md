@@ -43,3 +43,15 @@ Just like you're used to in SQL / Spark SQL, let's start off with a `LIMIT` quer
 The next query being a simple and fast `COUNT` query:
 
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/2.%20Count%20Query.png" width=650px>
+
+
+## GROUP BY queries
+In this next set, now we can easily run `GROUP BY` queries against our DocumentDB database:
+
+```
+select destination, sum(delay) as TotalDelays 
+from originSEA 
+group by destination 
+order by sum(delay) desc limit 10
+```
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/4.%20Group%20By%20Query%20Graph.png" width=650px>
