@@ -32,10 +32,14 @@ val originSEA = spark.sql("SELECT c.date, c.delay, c.distance, c.origin, c.desti
 originSEA.createOrReplaceTempView("originSEA")
 ```
 
+The results below are from running the queries using Jupyter notebook service.  Note, all of these code snippets are generic and not specific to any service.
 
-## Running a LIMIT query
-Just like you're used to in SQL / Spark SQL, let's start off with a LIMIT query:
+## Running LIMIT and COUNT queries
+Just like you're used to in SQL / Spark SQL, let's start off with a `LIMIT` query:
 
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/1.%20Spark%20SQL%20Query.png" width=650px>
 
 
+The next query being a simple and fast `COUNT` query:
+
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/2.%20Count%20Query.png" width=650px>
