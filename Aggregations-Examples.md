@@ -31,3 +31,11 @@ With this, we will also run a base query which transfer the filtered set of data
 val originSEA = spark.sql("SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.origin = 'SEA'")
 originSEA.createOrReplaceTempView("originSEA")
 ```
+
+
+## Running a LIMIT query
+Just like you're used to in SQL / Spark SQL, let's start off with a LIMIT query:
+
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/1.%20Spark%20SQL%20Query.png" width=650px>
+
+
