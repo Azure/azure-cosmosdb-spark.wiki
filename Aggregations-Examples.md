@@ -61,3 +61,29 @@ order by sum(delay) desc limit 10
 And here is a `DISTINCT, ORDER BY` query:
 
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/5.%20Order%20By%20Query.png" width=650px>
+
+
+## Continuing Flights Data Analysis
+Below are some example queries to continue the analysis of our flights data:
+
+### Top 5 Delayed Destinations (Cities) departing from Seattle
+```
+select destination, sum(delay) 
+from originSEA
+where delay < 0 
+group by destination 
+order by sum(delay) limit 5
+```
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/7.%20Top%205%20Delays%20Seattle%20Graph.png" width=650px>
+
+
+### Calculate median delays by destination cities departing from Seattle
+```
+select destination, percentile_approx(delay, 0.5) as median_delay 
+from originSEA
+where delay < 0 
+group by destination 
+order by percentile_approx(delay, 0.5)
+```
+
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/aggregations/9.%20Median%20Delay%20Graph.png" width=650px>
