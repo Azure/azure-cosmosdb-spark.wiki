@@ -20,6 +20,9 @@ To create an Apache Spark cluster in Azure HDInsight, a full set of instructions
 * On the left blade, click the **+** > Marketplace > Intelligence + analytics > HDInsight
 * This will open up the HDInsight Cluster configuration similar to the screenshot below.
 
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/setup/1.%20Apache%20Spark%20on%20Azure%20HDInsight.png">
+
+
 
 
 
