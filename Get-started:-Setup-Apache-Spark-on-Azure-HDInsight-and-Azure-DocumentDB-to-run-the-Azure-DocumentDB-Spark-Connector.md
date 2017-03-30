@@ -29,6 +29,18 @@ The key components for this cluster configuration are:
 * By default your cluster login username is *admin* and type in your new *cluster login password*
 * For your *SSH username*, you can either the *same password as cluster login* or use a **public key** authentication.  Choose what is appropriate for you; many users will often use public key so they can ssh into their HDInsight cluster.  For more information, please refer to [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-mac-create-ssh-keys).
 * Complete the basic settings configuration by choosing your *resource group* and *location*.  Keep this *location* in mind as you will want to configure Azure DocumentDB to be in the same region as your Apache Spark on Azure HDInsight cluster.
+* Click **Next** to go to your *Storage Settings*
+
+For your storage settings, you can go with the defaults:
+* Primary storage type: Azure Storage
+* Selection method: My subscription
+* All the remaining configurations are optional or filled in by default.
+* Click **Next** to go to yoru configuration summary
+
+Once you click **Create**, your Apache Spark on Azure HDInsight cluster will be deployed.
+
+
+### Step 2: Upload Spark Connector JARs to your HDI cluster's storage account
 
 
 
