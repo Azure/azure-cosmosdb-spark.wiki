@@ -22,6 +22,14 @@ To create an Apache Spark cluster in Azure HDInsight, a full set of instructions
 
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/setup/1.%20Apache%20Spark%20on%20Azure%20HDInsight.png">
 
+The key components for this cluster configuration are:
+
+* Type in your *cluster name* and *subscription*
+* For your *cluster type*, choose *Spark* with version *Spark 2.0.2 (HDI 3.5)*
+* By default your cluster login username is *admin* and type in your new *cluster login password*
+* For your *SSH username*, you can either the *same password as cluster login* or use a **public key** authentication.  Choose what is appropriate for you; many users will often use public key so they can ssh into their HDInsight cluster.  For more information, please refer to [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-mac-create-ssh-keys).
+* Complete the basic settings configuration by choosing your *resource group* and *location*.  Keep this *location* in mind as you will want to configure Azure DocumentDB to be in the same region as your Apache Spark on Azure HDInsight cluster.
+
 
 
 
