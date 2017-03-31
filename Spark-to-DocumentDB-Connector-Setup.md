@@ -71,11 +71,35 @@ To upload them to your HDI cluster's storage account:
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/setup/5.%20Jars%20are%20uploaded.png">
 
 
-
-## Uploading your notebook to Jupyter notebook service in Azure HDInsight
-
-
 ## Running the Azure-DocumentDB-Spark Connector demo end-to-end
 
+In the previous step, you had uploaded the `azure-documentdb-spark` JARs to be used by your HDI cluster.  To get yourself up and runing faster, we will use the [Jupyter notebook service within Azure HDInsight](https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-apache-spark-jupyter-notebook-kernels)
 
 
+### Step 3. Uploading your notebook to Jupyter notebook service in Azure HDInsight
+
+To get fast access to your Jupyter notebook service, you can get to it directly by typing the URL `https://$clustername$.azurehdinsight.net/jupyter/tree` where:
+
+* `$clustername$` is name of Azure HDInsight cluster you had created.
+* The login is the one you had specified when you had built your HDInsight cluster back in [Step 1](https://github.com/Azure/azure-documentdb-spark/wiki/Spark-to-DocumentDB-Connector-Setup#step-1-create-an-azure-hdinsight-cluster)
+
+Once you log in, it should look something similar to:
+
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/setup/6.%20Jupyter%20notebook.png">
+
+We will be uploading a *Scala* notebook that you can download from [/samples/notebooks/](https://github.com/Azure/azure-documentdb-spark/tree/master/samples/notebooks) of this repository.
+
+To upload the notebook:
+
+* Click on *Scala* within your Juptyer UI
+* On the upper right, click **Upload**
+* Navigate to the [sample notebook](https://github.com/Azure/azure-documentdb-spark/tree/master/samples/notebooks) you had recently downloaded
+* Click *Open*
+* And then click *Upload* for your file.
+
+Now your notebook has been uploaded and is ready to use.
+
+
+### Step 4. Running the Azure-DocumentDB-Spark Connector demo end-to-end
+
+> To add
