@@ -42,6 +42,29 @@ Once you click **Create**, your Apache Spark on Azure HDInsight cluster will be 
 
 ### Step 2: Upload Spark Connector JARs to your HDI cluster's storage account
 
+Now that you have your HDI cluster, the next step will be to make the `azure-documentdb-spark` jar available to all the nodes in your cluster.  To do this, you will need to first:
+
+* Build the `azure-documentdb-spark` JARs via `maven` (for more information, please refer to the [user guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-DocumentDB-Spark-Connector-User-Guide#building-the-azure-documentdb-spark-connector)
+* OR download the JARS from the [releases](https://github.com/Azure/azure-documentdb-spark/tree/master/releases) folder
+
+To upload them to your HDI cluster's storage account:
+
+* Go to the your HDI cluster within the Azure Portal
+* Scroll to near the bottom of the lefthand blade under **Properties** and click on **Storage Accounts** and you should see something similar to the screenshot below.
+
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/setup/2.%20Access%20Storage%20Account.png">
+
+* Click on the *storage account* > *Blobs* > *Your blob storage container*
+* Navigate to the folder you would like to upload the jars, for example (as per the screenshot below) navigate to the *$container$/example/jars* folder
+* Click **Upload** and upload the JARs you had built or downloaded in the previous step.  It should look something like the screenshow below.
+
+<img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/setup/3.%20Access%20Storage%20Account%20Example%20Jars%20folder.png">
+
+
+
+> Note, we are using the HDI cluster's default storage account instead of some other blob storage account because at this time, Spark on HDI can only reference JARs from its own storage account.
+
+
 
 
 
