@@ -4,13 +4,15 @@ This project provides a client library that allows Azure DocumentDB to act as an
 
 > Note, Official instructions for using the connector are included in the DocumentDB documentation, in the [Accelerate real-time big-data analytics with the Spark to DocumentDB connector](https://docs.microsoft.com/azure/documentdb/documentdb-spark-connector) article
 
+> Current Version of Spark Connector: 0.0.3
+
 Officially supported versions:
 
 | ...       | Version |
 | --------- | ------- |
 | Apache Spark     | 2.0+    |
 | Scala     | 2.11    |
-| Azure DocumentDB Java SDK | 1.9.6 |
+| Azure DocumentDB Java SDK | 1.10.0 |
  
 This user guide helps you run some simple samples with the python (via `pyDocumentDB`) and scala interface.
 
