@@ -60,7 +60,7 @@ TypeError: Can not infer schema for type: <type 'int'>
 As noted, this error is due to the fact that Spark SQL cannot infer the schema for type `int`.  To solve this problem, you will need to explicitly define the schema, in this case the `IntegerType()`.   Just re-write the last line of code as:
 
 ```
-from pyspark.sql.types import IntegerType()
+from pyspark.sql.types import IntegerType
 df = spark.createDataFrame(list(query), IntegerType())
 df.show()
 +-----+
