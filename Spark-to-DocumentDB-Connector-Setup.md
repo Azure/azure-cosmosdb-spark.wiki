@@ -98,8 +98,3 @@ To upload the notebook:
 * And then click *Upload* for your file.
 
 Now your notebook has been uploaded and is ready to use.
-
-
-### Step 4. Running the Azure-DocumentDB-Spark Connector demo end-to-end
-
-> To add
