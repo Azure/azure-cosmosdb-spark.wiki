@@ -1,4 +1,4 @@
-When working with Spark connector with DocumentDB Aggregates (currently `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), you may use the `VALUE` keyword, e.g.
+When working with Spark connector with Cosmos DB Aggregates (currently `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), you may use the `VALUE` keyword, e.g.
 
 ```
 SELECT VALUE COUNT(1) FROM c WHERE c.origin = 'SEA'
@@ -19,7 +19,7 @@ connectionPolicy = documents.ConnectionPolicy()
 connectionPolicy.EnableEndpointDiscovery 
 connectionPolicy.PreferredLocations = ["Central US", "East US 2", "West US", "Southeast Asia", "Western Europe","Canada Central"]
 
-# Set keys to connect to DocumentDB 
+# Set keys to connect to Cosmos DB 
 masterKey = 'le1n99i1w5l7uvokJs3RT5ZAH8dc3ql7lx2CG0h0kK4lVWPkQnwpRLyAN0nwS1z4Cyd1lJgvGUfMWR3v8vkXKA==' 
 host = 'https://doctorwho.documents.azure.com:443/'
 client = document_client.DocumentClient(host, {'masterKey': masterKey}, connectionPolicy)
@@ -28,7 +28,7 @@ client = document_client.DocumentClient(host, {'masterKey': masterKey}, connecti
 databaseId = 'DepartureDelays'
 collectionId = 'flights_pcoll'
 
-# Configurations the DocumentDB client will use to connect to the database and collection
+# Configurations the Cosmos DB client will use to connect to the database and collection
 dbLink = 'dbs/' + databaseId
 collLink = dbLink + '/colls/' + collectionId
 
@@ -69,6 +69,3 @@ df.show()
 |23078|
 +-----+
 ```
-
-
-
