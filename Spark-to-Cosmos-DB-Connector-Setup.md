@@ -1,9 +1,9 @@
-Here are the steps to setup Apache Spark on Azure HDInsight and Azure DocumentDB to run the Azure-DocumentDB-Spark Connector:
+Here are the steps to setup Apache Spark on Azure HDInsight and Azure Cosmos DB to run the Azure-CosmosDB-Spark Connector:
 
 * Create Apache Spark cluster in Azure HDInsight
-* Create an Azure DocumentDB cluster
+* Create an Azure Cosmos DB cluster
 * Uploading your notebook to Jupyter notebook service in Azure HDInsight
-* Running the Azure-DocumentDB-Spark Connector demo end-to-end.
+* Running the Azure-CosmosDB-Spark Connector demo end-to-end.
 
 Let's get started!
 
@@ -28,7 +28,7 @@ The key components for this cluster configuration are:
 * For your *cluster type*, choose *Spark* with version *Spark 2.0.2 (HDI 3.5)*
 * By default your cluster login username is *admin* and type in your new *cluster login password*
 * For your *SSH username*, you can either the *same password as cluster login* or use a **public key** authentication.  Choose what is appropriate for you; many users will often use public key so they can ssh into their HDInsight cluster.  For more information, please refer to [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-mac-create-ssh-keys).
-* Complete the basic settings configuration by choosing your *resource group* and *location*.  Keep this *location* in mind as you will want to configure Azure DocumentDB to be in the same region as your Apache Spark on Azure HDInsight cluster.
+* Complete the basic settings configuration by choosing your *resource group* and *location*.  Keep this *location* in mind as you will want to configure Azure Cosmos DB to be in the same region as your Apache Spark on Azure HDInsight cluster.
 * Click **Next** to go to your *Storage Settings*
 
 For your storage settings, you can go with the defaults:
@@ -42,9 +42,9 @@ Once you click **Create**, your Apache Spark on Azure HDInsight cluster will be 
 
 ### Step 2: Upload Spark Connector JARs to your HDI cluster's storage account
 
-Now that you have your HDI cluster, the next step will be to make the `azure-documentdb-spark` jar available to all the nodes in your cluster.  To do this, you will need to first:
+Now that you have your HDI cluster, the next step will be to make the `azure-cosmosdb-spark` jar available to all the nodes in your cluster.  To do this, you will need to first:
 
-* Build the `azure-documentdb-spark` JARs via `maven` (for more information, please refer to the [user guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-DocumentDB-Spark-Connector-User-Guide#building-the-azure-documentdb-spark-connector)
+* Build the `azure-cosmosdb-spark` JARs via `maven` (for more information, please refer to the [user guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-DocumentDB-Spark-Connector-User-Guide#building-the-azure-documentdb-spark-connector)
 * OR download the JARS from the [releases](https://github.com/Azure/azure-documentdb-spark/tree/master/releases) folder
 
 To upload them to your HDI cluster's storage account:
@@ -71,9 +71,9 @@ To upload them to your HDI cluster's storage account:
 <img src="https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/setup/5.%20Jars%20are%20uploaded.png">
 
 
-## Running the Azure-DocumentDB-Spark Connector demo end-to-end
+## Running the Azure-CosmosDB-Spark Connector demo end-to-end
 
-In the previous step, you had uploaded the `azure-documentdb-spark` JARs to be used by your HDI cluster.  To get yourself up and runing faster, we will use the [Jupyter notebook service within Azure HDInsight](https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-apache-spark-jupyter-notebook-kernels)
+In the previous step, you had uploaded the `azure-cosmosdb-spark` JARs to be used by your HDI cluster.  To get yourself up and runing faster, we will use the [Jupyter notebook service within Azure HDInsight](https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-apache-spark-jupyter-notebook-kernels)
 
 
 ### Step 3. Uploading your notebook to Jupyter notebook service in Azure HDInsight
