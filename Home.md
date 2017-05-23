@@ -1,7 +1,7 @@
 Welcome to the azure-cosmosdb-spark wiki!
 
 This wiki contains the following resources for your reference:
-* [Azure Cosmos DB Spark Connector User Guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-DocumentDB-Spark-Connector-User-Guide)
+* [Azure Cosmos DB Spark Connector User Guide](https://github.com/Azure/azure-documentdb-spark/wiki/Azure-Cosmos-DB-Spark-Connector-User-Guide)
 * [Query Test Guide](https://github.com/Azure/azure-documentdb-spark/wiki/Query-Test-Runs)
 * [Aggregations Examples](https://github.com/Azure/azure-documentdb-spark/wiki/Aggregations-Examples)
 * [Spark to Cosmos DB Connector Setup](https://github.com/Azure/azure-documentdb-spark/wiki/Spark-to-DocumentDB-Connector-Setup) (In progress)
