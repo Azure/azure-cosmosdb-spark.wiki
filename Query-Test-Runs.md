@@ -1,7 +1,7 @@
-Below are the results of some query test runs using the different Spark to DocumentDB connector methods.
+Below are the results of some query test runs using the different Spark to Cosmos DB connector methods.
 
-## DocumentDB Configurations Used for Query Tests
-Below are the DocumentDB configurations used: 
+## Cosmos DB Configurations Used for Query Tests
+Below are the Cosmos DB configurations used: 
 * Single partition collection: 10,000 RUs
  * `airport.codes` has 512 documents 
  * `DepartureDelays.flights` has 1.05M documents (single collection)
@@ -23,7 +23,7 @@ The queries were:
 * Q3: `SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.origin = 'SEA'`
 * Q4: `SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c`
 
-> Note the slight differences between `Q2a` and `Q2b`; this is because Q2a via `pyDocumentDB` is using a DocumentDB SQL query (i.e. using `TOP`) while Q2b via `azure-documentdb-spark` is using a Spark SQL query (i.e. using `LIMIT`). 
+> Note the slight differences between `Q2a` and `Q2b`; this is because Q2a via `pyDocumentDB` is using a Cosmos DB SQL query (i.e. using `TOP`) while Q2b via `azure-cosmosdb-spark` is using a Spark SQL query (i.e. using `LIMIT`). 
 
 against the following collections:
 
@@ -35,7 +35,7 @@ against the following collections:
 
 
 ## pyDocumentDB Performance 
-Below are the results of connecting Spark to DocumentDB via `pyDocumentDB` from the **dev box**:
+Below are the results of connecting Spark to Cosmos DB via `pyDocumentDB` from the **dev box**:
 
 ### Single Collection
 Below are the results from querying a single collection
@@ -59,8 +59,8 @@ Below are the results from querying a partitioned collection (25 partitions)
 
 .
 
-## azure-documentdb-spark Performance 
-Below are the results of connecting Spark to DocumentDB via `azure-documentdb-spark`:
+## azure-cosmosdb-spark Performance 
+Below are the results of connecting Spark to Cosmos DB via `azure-cosmosdb-spark`:
 
 ### Single Collection
 Below are the results from querying a single collection from the **dev box**:
