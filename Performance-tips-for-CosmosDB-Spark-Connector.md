@@ -5,7 +5,7 @@ To configure the CosmosDB Spark Connector to achieve the best performance, below
 If the scenario only works on a subset of the data from CosmosDB collection, you can specify a custom query by setting the `query_custom` that is used to fetch the data from each of the CosmosDB collection partition. By default, the query is constructed with the predicates from the SparkSQL query. This default query is overridden if a custom query is provided.
 
 ```
-spark.cosmosdb.query_custom=select\ *\ from\ c\ where\ c.label\ in\ \(\'Cloud\'\,\ \'Region\'\,\ \'DataCenter\'\,\ \'Cluster\'\)\ or\ c._edge\[0\]._sinkVLabel\ in\ \(\'Cloud\'\,\ \'Region\'\,\ \'DataCenter\'\,\ \'Cluster\'\)
+"query_custom" : "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c"
 ```
 
 ## Use a larger page size
