@@ -45,5 +45,39 @@ Then click on **Hosts** and you see the list of head nodes (prefix of hn) and wo
 Record this list of nodes as you will need to copy the JARs into the each one of these nodes.
 
 
+### Copy the JARs to the sshuser folder of your *active* head node
+> Note, configuring your HDI cluster using a private/public key will make things easier as you will be able to `scp` the files without specifying a password
+
+You will run the `scp` command below from your own box and copy the files from your own box to the *active* head node. The command should look something like this:
+```
+scp azure-cosmosdb-spark-0.0.3-SNAPSHOT.jar sshuser@hn1-sparki.blah.internal.cloudapp.net:~/
+```
+Do this for **all** for all the JARs.
+
+### Copy the JARs to the sshuser folder of all the other worker and backup head node
+You will run this command from the after you `ssh` into the *active* head node.
+
+The command should look something this:
+```
+scp azure-cosmosdb-spark-0.0.3-SNAPSHOT.jar sshuser@hn1-sparki.blah.gx.internal.cloudapp.net:~/
+scp azure-cosmosdb-spark-0.0.3-SNAPSHOT.jar sshuser@wn10-sparki.blah.gx.internal.cloudapp.net:~/
+scp azure-cosmosdb-spark-0.0.3-SNAPSHOT.jar sshuser@wn12-sparki.blah.gx.internal.cloudapp.net:~/
+scp azure-cosmosdb-spark-0.0.3-SNAPSHOT.jar sshuser@wn13-sparki.blah.gx.internal.cloudapp.net:~/
+scp azure-cosmosdb-spark-0.0.3-SNAPSHOT.jar sshuser@wn14-sparki.blah.gx.internal.cloudapp.net:~/
+```
+Do this for **all** JARs for **all** nodes.
+
+
+### SSH into each node and copy the files from the user folder to `/usr/hdp/current/spark2-client/jars`
+This next step allows you to copy the JARs from the `~/` folder to `/usr/hdp/current/spark2-client/jars`.  **Note**, you will need to `ssh` into each node to perform this command.  The command should look something like this:
+
+```
+sudo cp azure-documentdb-spark-0.0.3-SNAPSHOT.jar /usr/hdp/current/spark2-client/jars
+```
+
+Remember to do this for all nodes of your HDI cluster.
+
+
+ 
 
 
