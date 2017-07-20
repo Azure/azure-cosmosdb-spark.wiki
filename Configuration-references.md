@@ -1,6 +1,6 @@
 Below is the description of the available configurations of the CosmsoDB Spark Connector. Depends on the scenario, different configurations should be used to optimize the performance and throughput.
 
-## Reading data
+## Reading CosmosDB collection
 
 Many of the below configurations are passed on to the Java SDK when fetching the data from the CosmosDB collection.
 
@@ -11,3 +11,12 @@ Many of the below configurations are passed on to the Java SDK when fetching the
 - `query_enablescan`: sets the option to enable scans on the queries which couldn't be served as indexing was opted out on the requested paths in the Azure DocumentDB database service.
 - `query_disableruperminuteusage`: disables Request Units(RUs)/minute capacity to serve the query if regular provisioned RUs/second is exhausted.
 - `query_emitverbosetraces`: Sets the option to allow queries to emit out verbose traces for investigation.
+
+## Reading CosmosDB collection change feed
+
+- `readchangefeed`: indicates that the collection content is fetched from CosmosDB Change Feed. The default value is false.
+- `changefeedqueryname`: a custom string to identify the query. The connector keeps track of the collection continuation tokens for different change feed queries separately. If `readchangefeed` is `true`, this is a required configuration which cannot take empty value.
+- `rollingchangefeed`: a boolean value indicating whether the change feed should be from the last query. The default value is false, which means the changes will be counted from the first read of the collection.
+- `changefeedusenexttoken`: a boolean value to support processing failure scenarios. It is used to indicate that the current change feed batch has been handled gracefully and the RDD should use the next continuation tokens to get the subsequent batch of changes.
+- `changefeedcheckpointlocation`: a path to local file storage to persist continuation tokens in case of node failures. This configuration is optional.
+- `changefeedstartfromthebeginning`: sets whether change feed should start from beginning (`true`) or from current (`false`). By default it's start from current (`false`).
