@@ -5,4 +5,40 @@ To workaround this issue, one technique is to use the `azure-cosmosdb-spark` con
 
 ![Power  BI DQ > Spark > Azure Cosmos DB](https://github.com/Azure/azure-cosmosdb-spark/blob/master/docs/images/powerbi/powerbi-spark-cosmosdb.gif)
 
-Note, these are **alpha** working instructions and we will over time simplify how to do this so it will be easier for you to configure this.
+> Note, these are **alpha** working instructions and we will over time simplify how to do this so it will be easier for you to configure this.
+
+# Setup
+You will need the following components
+* [Power BI Desktop](https://powerbi.microsoft.com/en-us/desktop/), 
+* an Apache Spark service such as [Azure HDInsight Spark](https://azure.microsoft.com/en-us/services/hdinsight/apache-spark/), and 
+* an [Azure Cosmos DB](https://cosmosdb.com) subscription.
+
+# Configuration
+The key configuration here is the ability to copy the `azure-cosmosdb-spark` JARs to the worker nodes on your HDI cluster.  
+
+## Getting the `azure-cosmosdb-spark` JARs
+To get the jars, please build the code using `mvn clean package` or you can download them from the [releases folder](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases).  As of this writing, the latest version of the JARS can be found in [azure-cosmosdb-spark-0.0.3_2.0.2_2.11](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases/azure-cosmosdb-spark-0.0.3_2.0.2_2.11).
+
+Grab these JARs and be prepared to upload them to your HDI cluster worker nodes.
+
+## Copying the JARS to your HDI cluster worker nodes
+The goal here is to copy the `azure-cosmosdb-spark` JARS to the `/usr/hdp/current/spark2-client/jars on your worker and head nodes of your cluster.
+
+### Obtain the head and worker node IP addresses
+To get this information, you will need to log into your Azure HDI cluster and copy down a list of your head and worker nodes.  To do this, first you will log into the Azure Portal and connect to your HDI cluster such as the image below.  
+
+![](https://github.com/Azure/azure-cosmosdb-spark/blob/master/docs/images/powerbi/Get%20Hosts%201.png)
+
+You will need to click on **Cluster Dashboard**.
+
+![](https://github.com/Azure/azure-cosmosdb-spark/blob/master/docs/images/powerbi/Get%20Hosts%202.png)
+
+From here, you click on **HDInsight Cluster Dashboard**.
+
+![](https://github.com/Azure/azure-cosmosdb-spark/blob/master/docs/images/powerbi/Get%20Hosts%203.png)
+
+Then click on **Hosts** and you see the list of head nodes (prefix of hn) and worker nodes (prefix of wn).
+
+
+
+
