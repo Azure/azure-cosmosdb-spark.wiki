@@ -17,6 +17,9 @@ You will need the following components
 The key configuration here is the ability to copy the `azure-cosmosdb-spark` JARs to the worker nodes on your HDI cluster.  
 
 ## Getting the `azure-cosmosdb-spark` JARs
+
+> Note, these instructions are necessary as we have not yet developed a `script action` to automatically copy the JARs to the head and worker nodes.  We have the item [Create script action to copy the azure-cosmosdb-spark JARs to all HDI head and worker nodes #79](https://github.com/Azure/azure-cosmosdb-spark/issues/79) that once addressed, will minimize the instructions below.
+
 To get the jars, please build the code using `mvn clean package` or you can download them from the [releases folder](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases).  As of this writing, the latest version of the JARS can be found in [azure-cosmosdb-spark-0.0.3_2.0.2_2.11](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases/azure-cosmosdb-spark-0.0.3_2.0.2_2.11).
 
 Grab these JARs and be prepared to upload them to your HDI cluster worker nodes.
@@ -38,6 +41,8 @@ From here, you click on **HDInsight Cluster Dashboard**.
 ![](https://github.com/Azure/azure-cosmosdb-spark/blob/master/docs/images/powerbi/Get%20Hosts%203.png)
 
 Then click on **Hosts** and you see the list of head nodes (prefix of hn) and worker nodes (prefix of wn).
+
+Record this list of nodes as you will need to copy the JARs into the each one of these nodes.
 
 
 
