@@ -5,6 +5,8 @@ Here are the steps to setup Apache Spark on Azure HDInsight and Azure Cosmos DB 
 * Uploading your notebook to Jupyter notebook service in Azure HDInsight
 * Running the Azure-CosmosDB-Spark Connector demo end-to-end.
 
+> Note, to help you determine the Cosmos DB capacity you need, here's an unofficial throughput and capacity guestimate guide for Azure Cosmos DB: [Request Units, Storage Utilization, Splits....oh my!](https://gist.github.com/dennyglee/a0f35a6b0129bcb59439555005e1a0eb)
+
 Let's get started!
 
 ## Prerequisites
