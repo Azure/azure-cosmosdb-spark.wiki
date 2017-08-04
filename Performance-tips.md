@@ -30,7 +30,7 @@ flightsConfig = {
 
 ## Utilize Spark worker nodes
 
-When launching SparkContext, the executor parameters can be fine tuned so that all cluster resources are utilized. The notable parameters are `--num-executors`, `--executor-cores`, and `--executor-memory` which specifies the number of executors and their computing and memory capacity. 
+When launching SparkContext, the executor parameters can be fine tuned so that all cluster resources (number of cores and memory) are utilized. The notable parameters are `--num-executors`, `--executor-cores`, and `--executor-memory` which specifies the number of executors and their computing and memory capacity.
 
 For applications which do more analytics, you can use more cores for each executor. On the other hand, if that is not needed, you can increase the number of executors while using less number of cores for each of them to increase the parallelism and throughput.
 
