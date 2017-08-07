@@ -11,6 +11,7 @@ Configuration and Setup
 
 Troubleshooting
 * [Using Cosmos DB Aggregates](https://github.com/Azure/azure-documentdb-spark/wiki/Troubleshooting:-Using-Cosmos-DB-Aggregates)
+* [Known Issues](https://github.com/Azure/azure-cosmosdb-spark/wiki/Known-Issues)
 
 Performance 
 * [Performance Tips](https://github.com/Azure/azure-cosmosdb-spark/wiki/Performance-tips)
