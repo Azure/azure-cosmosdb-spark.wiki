@@ -34,4 +34,15 @@ When launching SparkContext, the executor parameters can be fine tuned so that a
 
 For applications which do more analytics, you can use more cores for each executor. On the other hand, if that is not needed, you can increase the number of executors while using less number of cores for each of them to increase the parallelism and throughput.
 
-In writing scenario, if we can provision the Spark cluster so that the number of cores is at least the number of tasks, all the tasks will be done at once in parallel, giving the best throughput. If the number of Spark partition is more than the number of executors, it can usually help by coalescing the data by executors or worker nodes before writing to avoid the scheduling overhead.
+For examples,
+- In an HDI Spark cluster with 4 D4 V2 worker nodes (8 cores, 28 GB RAM), here are a few executors options:
+    - `--num-executors 4 --executor-cores 7 --executor-memory 24g`
+    - `--num-executors 8 --executor-cores 4 --executor-memory 12g`
+    - `--num-executors 32 --executor-cores 1 --executor-memory 6g`
+
+In writing scenario, if we can provision the Spark cluster so that the number of cores is at least the number of tasks, all the tasks will be done at once in parallel, giving the best throughput. If the number of Spark partition is more than the number of executors, it can usually help by coalescing the data by executors or worker nodes before writing to avoid the scheduling overhead. 
+
+For examples, 
+- With a 50-partition CosmosDB collection, we should set up a Spark cluster with at least 50 cores that can be used concurrently so that the 50 writing tasks can be executed in batch at once.
+    - On a 7 D13 V2 worker nodes (8 cores, 56 GB RAM) cluster we can run with `--num-executors 7 --executor-cores 7 --executor-memory 50g`
+    - On a 13 D12 V2 worker nodes (4 cores, 28 GB RAM) cluster: `--num-executors 12 --executor-cores 4 --executor-memory 20g`
