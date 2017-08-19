@@ -27,8 +27,10 @@ val configMap = Map(
 "ChangeFeedCheckpointLocation" -> "checkpointlocation",
 "changefeedqueryname" -> "Structured Stream interval count")
 
+// Start reading change feed as a stream
 var streamData = spark.readStream.format(classOf[CosmosDBSourceProvider].getName).options(sourceConfigMap).load()
 
+// Start streaming query to console sink
 val query = streamData.withColumn("countcol", streamData.col("id").substr(0, 0)).groupBy("countcol").count().writeStream.outputMode("complete").format("console").start()
 ```
 
@@ -150,4 +152,35 @@ Batch: 0
 |        |105466|
 +--------+------+
 
+```
+
+### Replication streaming to another collection
+- Set up the CosmosDB collection to have various insert load ranging from 10 to 1500 documents/second. 
+- Start a streaming source reading data from the CosmosDB change feed of the collection and create a sink to another CosmosDB collection.
+
+```scala
+import com.microsoft.azure.cosmosdb.spark.schema._
+import com.microsoft.azure.cosmosdb.spark._
+import com.microsoft.azure.cosmosdb.spark.config.Config
+import org.codehaus.jackson.map.ObjectMapper
+import com.microsoft.azure.cosmosdb.spark.streaming._
+
+val configMap = Map(
+"Endpoint" -> "COSMOSDB ENDPOINT",
+"Masterkey" -> "COSMOSDB MASTER KEY",
+"Database" -> "DATABASE NAME",
+"collection" -> "COLLECTION NAME",
+"ChangeFeedCheckpointLocation" -> "changefeedcheckpointlocation")
+
+val sourceConfigMap = configMap.+(("changefeedqueryname", "Structured Stream replication streaming test"))
+
+// Start to read the stream
+var streamData = spark.readStream.format(classOf[CosmosDBSourceProvider].getName).options(sourceConfigMap).load()
+
+val sinkConfigMap = configMap.-("collection").+(("collection", sinkCollection))
+
+// Start the stream writer
+val streamingQueryWriter = streamData.writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("append").options(sinkConfigMap).option("checkpointLocation", "streamingcheckpointlocation")
+
+var streamingQuery = streamingQueryWriter.start()
 ```
