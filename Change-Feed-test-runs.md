@@ -31,7 +31,7 @@ val configMap = Map(
 "Database" -> "DATABASE NAME",
 "Collection" -> "COLLECTION NAME",
 "ReadChangeFeed" -> "true",
-"ChangeFeedQueryName" -> s"$rollingChangeFeed $startFromTheBeginning $useNextToken",
+"ChangeFeedQueryName" -> s"change feed with rollingChangeFeed=$rollingChangeFeed, startFromtTheBeginning=$startFromTheBeginning, useNextToken=$useNextToken",
 "ChangeFeedStartFromTheBeginning" -> startFromTheBeginning.toString,
 "ChangeFeedUseNextToken" -> useNextToken.toString,
 "RollingChangeFeed" -> rollingChangeFeed.toString,
