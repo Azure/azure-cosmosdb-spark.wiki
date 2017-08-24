@@ -19,6 +19,7 @@ Performance
 * [Writing Test Runs](https://github.com/Azure/azure-cosmosdb-spark/wiki/Writing-Test-Runs)
 
 Change Feed
+* [Stream processing changes using ChangeFeed and Spark](https://github.com/Azure/azure-cosmosdb-spark/wiki/Stream-processing-changes-using-ChangeFeed-and-Spark)
 * [Change Feed Test Runs](https://github.com/Azure/azure-cosmosdb-spark/wiki/Change-Feed-test-runs)
 * [Structured Stream Test Runs](https://github.com/Azure/azure-cosmosdb-spark/wiki/Structured-Stream-test-runs)
 
