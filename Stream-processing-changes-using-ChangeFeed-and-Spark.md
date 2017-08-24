@@ -3,7 +3,7 @@ In this sample, we set up a streaming source of tweets filtered by particular ha
 ![](https://github.com/Azure/azure-cosmosdb-spark/blob/2.2/docs/images/changefeed/Twitter-CosmosDB-ChangeFeed-Spark_2017-08-23_21.50.06.png?raw=true)
 
 The example will allow you to:
-1. Feeding a streaming source to a Cosmos DB collection
+1. Feed a streaming source to a Cosmos DB collection
     * Create a VM and use the `Stream feed from Twitter to Cosmos DB` code to populate your Cosmos DB collection with twitter feeds
     * Run the twitter script as a background job
 2. Spin up an HDI Spark cluster to read the Cosmos DB Change Feed
