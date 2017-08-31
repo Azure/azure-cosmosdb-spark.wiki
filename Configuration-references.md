@@ -6,8 +6,6 @@ Note that the configuration key is *case-insensitive* and for now, the configura
 
 Many of the below configurations are passed on to the Java SDK when fetching the data from the CosmosDB collection.
 
-- `query_maxretryattemptsonthrottledrequests`: sets the maximum number of retries in the case where the request fails because the Azure CosmosDB database service has applied rate limiting on the client. If not specified, the default value is 9.
-- `query_maxretrywaittimeinseconds`:  sets the maximum retry time in seconds. By default, it is 30 seconds.
 - `query_maxdegreeofparallelism`: sets the number of concurrent operations run client side during parallel query execution in the Azure DocumentDB database service. A positive property value limits the number of concurrent operations to the set value. If it is set to less than 0, the system automatically decides the number of concurrent operations to run. As the Connector maps each collection partition with an executor, this value won't have any effect on the reading operation.
 - `query_maxbuffereditemcount`: sets the maximum number of items that can be buffered client side during parallel query execution in the Azure DocumentDB database service. A positive property value limits the number of buffered items to the set value. If it is set to less than 0, the system automatically decides the number of items to buffer.
 - `query_enablescan`: sets the option to enable scans on the queries which couldn't be served as indexing was opted out on the requested paths in the Azure DocumentDB database service.
@@ -29,3 +27,11 @@ Many of the below configurations are passed on to the Java SDK when fetching the
 
 - `WritingBatchSize`: an integer string indicating the batch size to use when writing to CosmosDB collection. The connector sends createDocument/upsertDocument requests asynchronously in batch. The larger the batch size the more throughput we can achieve, as long as the cluster resources are available. On the other hand, specify a smaller number batch size to limit the rate and RU consumption. By default, writing batch size is 500.
 - `Upsert`: a boolean value string indicating whether upsertDocument should be used instead of CreateDocument when writing to CosmosDB collection.
+
+## Connection settings
+
+- `connectionmode`: sets the connection mode that the internal DocumentClient should use to communicate with CosmosDB. The values are `DirectHttps` (default value) and `Gateway`. The `DirectHttps` connection mode routes the requests directly to the CosmosDB partitions and provides some latency advantage.
+- `connectionmaxpoolsize`: sets the value of the connection pool size the internal DocumentClient should use. The default value is 100.
+- `connectionidletimeout`: sets the value of the timeout for idle connections in seconds. The default value is 60.
+- `query_maxretryattemptsonthrottledrequests`: sets the maximum number of retries in the case where the request fails because the Azure CosmosDB database service has applied rate limiting on the client. If not specified, the default value is 9.
+- `query_maxretrywaittimeinseconds`:  sets the maximum retry time in seconds. By default, it is 30 seconds.
