@@ -20,7 +20,7 @@ Instructions to spin up a VM on Azure where you can run the script as a backgrou
 ##  Spin up an HDI Spark cluster to read the Cosmos DB Change Feed
 To spin up your own HDI Spark cluster and upload the Spark Connector jars (allowing the Spark cluster to connect to Cosmos DB), please refer to the instructions at [Spark to Cosmos DB Connector Setup](https://github.com/Azure/azure-cosmosdb-spark/wiki/Spark-to-Cosmos-DB-Connector-Setup).
 
-You will then log into Jupyter notebook service (as per the previously linked instructions) and upload the `to be provided` notebook which allows you to watch the Cosmos DB Change Feed via Spark reading Twitter data similar to the series below.
+You will then log into Jupyter notebook service (as per the previously linked instructions) and upload the [Twitter Source with Apache Spark and Azure Cosmos DB Change Feed](https://github.com/Azure/azure-cosmosdb-spark/blob/master/samples/notebooks/Twitter%20with%20Spark%20and%20Azure%20Cosmos%20DB%20Change%20Feed.ipynb) notebook which allows you to watch the Cosmos DB Change Feed via Spark reading Twitter data similar to the series below.
 
 ![](https://github.com/Azure/azure-cosmosdb-spark/blob/2.2/docs/images/changefeed/Twitter-CosmosDB-ChangeFeed-Spark_Series.png?raw=true)
  
