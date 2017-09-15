@@ -52,7 +52,8 @@ You will run the `scp` command below from your own box and copy the files from y
 ```
 scp azure-cosmosdb-spark-0.0.3-SNAPSHOT.jar sshuser@hn1-sparki.blah.internal.cloudapp.net:~/
 ```
-Do this for **all** for all the JARs.
+
+>> **IMPORTANT: Do this for **all** for all the JAR *except* the uber-jar OR just copy the uber-jar. 
 
 ### Copy the JARs to the sshuser folder of all the other worker and backup head node
 You will run this command from the after you `ssh` into the *active* head node.
