@@ -1,6 +1,6 @@
 Below are some examples of how you can do distributed aggregations and analytics using Apache Spark and Azure Cosmos DB together.  Note, Azure Cosmos DB already has support for aggregations (link to blog goes here) so here is how you can take it to the next level with Apache Spark.
 
-Note, these aggregations are in reference to the [Spark to Cosmos DB Connector Notebook](https://github.com/Azure/azure-documentdb-spark/blob/master/samples/notebooks/Spark-to-DocumentDB_Connector.ipynb)
+Note, these aggregations are in reference to the [Spark to Cosmos DB Connector Notebook](https://github.com/Azure/azure-cosmosdb-spark/blob/master/samples/notebooks/Spark-to-CosmosDB_Connector.ipynb)
 
 ## Connecting to Flights Sample Data
 For these aggregations examples, we are accessing some flight performance data stored in our **DoctorWho** Cosmos DB database.  To connect to it, you will need to utilize the following code snippet below:
