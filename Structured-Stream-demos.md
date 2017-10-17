@@ -9,8 +9,10 @@ Azure HDI Cluster: 14 Standard_D12_v2 workers (4 cores, 28GB memory). 56 cores, 
 ## Streaming scenarios
 
 ### Interval count
+In this scenario, we demonstrate building a streaming source from CosmosDB collection change feed and consume the stream by showing the incoming in the console.
 - Set up the CosmosDB collection to have various insert load ranging from 10 to 1500 documents/second. 
 - Start a streaming source reading data from the CosmosDB change feed of the collection and use the console as the streaming sink.
+- We should be able from the console data is incrementally streaming from the source in batches.
 
 ```scala
 import com.microsoft.azure.cosmosdb.spark.schema._
@@ -155,8 +157,10 @@ Batch: 0
 ```
 
 ### Replication streaming to another collection
+In this scenario, we simulate data replication between two CosmosDB collections by creating a streaming source from a CosmosDB collection change feed and create a streaming sink which writes incoming data to another CosmosDB collection.
 - Set up the CosmosDB collection to have various insert load ranging from 10 to 1500 documents/second. 
 - Start a streaming source reading data from the CosmosDB change feed of the collection and create a sink to another CosmosDB collection.
+- We should see incoming data from the source collection being replicated to the sink collection.
 
 ```scala
 import com.microsoft.azure.cosmosdb.spark.schema._
