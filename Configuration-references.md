@@ -20,7 +20,7 @@ Many of the below configurations are passed on to the Java SDK when fetching the
 - `changefeedqueryname`: a custom string to identify the query. The connector keeps track of the collection continuation tokens for different change feed queries separately. If `readchangefeed` is `true`, this is a required configuration which cannot take empty value.
 - `rollingchangefeed`: a boolean value indicating whether the change feed should be from the last query. The default value is false, which means the changes will be counted from the first read of the collection.
 - `changefeedusenexttoken`: a boolean value to support processing failure scenarios. It is used to indicate that the current change feed batch has been handled gracefully and the RDD should use the next continuation tokens to get the subsequent batch of changes.
-- `changefeedcheckpointlocation`: a path to local file storage to persist continuation tokens in case of node failures. This configuration is optional.
+- `changefeedcheckpointlocation`: a path to local file storage to persist continuation tokens in case of node failures.
 - `changefeedstartfromthebeginning`: sets whether change feed should start from the beginning (`true`) or from the current point (`false`). By default, it starts from the current (`false`).
 
 ## Writing to CosmosDB
