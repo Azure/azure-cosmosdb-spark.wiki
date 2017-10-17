@@ -191,3 +191,158 @@ val streamingQueryWriter = streamData.writeStream.format(classOf[CosmosDBSinkPro
 
 var streamingQuery = streamingQueryWriter.start()
 ```
+
+### Twitter feeds streaming
+In this scenario, we demonstrate running analytics queries on top of a stream of Twitter feeds.
+- Start feeding a streaming source to a Cosmos DB collection as indicated in [this Change Feed demo](https://github.com/Azure/azure-cosmosdb-spark/wiki/Stream-Processing-Changes-using-Azure-Cosmos-DB-Change-Feed-and-Apache-Spark).
+- Start a streaming source reading data from the CosmosDB change feed of the collection.
+- From there we can run various streaming analytics as shown in the code below.
+
+```scala
+import com.microsoft.azure.cosmosdb.spark._
+import com.microsoft.azure.cosmosdb.spark.schema._
+import com.microsoft.azure.cosmosdb.spark.streaming._
+import com.microsoft.azure.cosmosdb.spark.config._
+
+val configMap = Map(
+"Endpoint" -> "COSMOSDB ENDPOINT",
+"Masterkey" -> "COSMOSDB KEY",
+"Database" -> "DATABASE NAME",
+"Collection" -> "COLLECTION NAME",
+"ChangeFeedCheckpointLocation" -> "cfcheckpoint1406",
+"ChangeFeedQueryName" -> "cfqueryname1406")
+
+var streamData = spark.readStream.format(classOf[CosmosDBSourceProvider].getName).options(configMap).load()
+
+// Get the stats on the language of the tweets
+val query = streamData.groupBy("lang").count().sort($"count".desc).writeStream.outputMode("complete").format("console").start()
+
+/** Console
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----+-----+
+|lang|count|
++----+-----+
+|  en| 1201|
+| und|   17|
+|  es|   12|
+|  de|   11|
+|  fr|   11|
+|  tl|    5|
+|  nl|    4|
+|  it|    1|
+|  ja|    1|
++----+-----+
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----+-----+
+|lang|count|
++----+-----+
+|  en| 1203|
+| und|   17|
+|  es|   12|
+|  de|   11|
+|  fr|   11|
+|  tl|    5|
+|  nl|    4|
+|  it|    1|
+|  ja|    1|
++----+-----+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----+-----+
+|lang|count|
++----+-----+
+|  en| 1206|
+| und|   17|
+|  es|   12|
+|  de|   11|
+|  fr|   11|
+|  tl|    5|
+|  nl|    4|
+|  it|    1|
+|  ja|    1|
++----+-----+
+
+...
+*/
+
+// Get the most popular tweets table
+val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).groupBy("tag").count().sort($"count".desc).writeStream.outputMode("complete").format("console").start()
+
+/** Console
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++--------------------+-----+
+|                 tag|count|
++--------------------+-----+
+|                  AI|   34|
+|     MachineLearning|   34|
+|ArtificialIntelli...|   29|
+|          DataMining|   27|
+|           Analytics|   27|
+|                 CFO|   25|
+|             BigData|   11|
+|         DataScience|    7|
+|         datascience|    6|
+|                 IoT|    5|
+|     machinelearning|    4|
+|                  ML|    4|
+|             bigdata|    3|
+|    InternetOfThings|    3|
+|           analytics|    3|
+|                IIoT|    3|
+|            mathchat|    2|
+|             compsci|    2|
+|                stem|    2|
+|                math|    2|
++--------------------+-----+
+only showing top 20 rows
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++--------------------+-----+
+|                 tag|count|
++--------------------+-----+
+|                  AI|   36|
+|     MachineLearning|   36|
+|ArtificialIntelli...|   29|
+|           Analytics|   27|
+|          DataMining|   27|
+|                 CFO|   25|
+|             BigData|   13|
+|         DataScience|    9|
+|         datascience|    7|
+|                  ML|    6|
+|                 IoT|    6|
+|             bigdata|    4|
+|     machinelearning|    4|
+|           analytics|    3|
+|    InternetOfThings|    3|
+|                IIoT|    3|
+|                tech|    3|
+|             Bigdata|    2|
+|               Cloud|    2|
+|             Fintech|    2|
++--------------------+-----+
+only showing top 20 rows
+
+...
+*/
+
+// Replicate the tweets to another collection
+val sinkConfigMap = configMap.-("Collection").+(("Collection", "tweets_shadow"))
+val streamQuery = streamData.writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("append").options(sinkConfigMap).option("checkpointLocation", "streamingCheckpointLocation20171017").start()
+
+// Get the most popular tweets table and persist them to another CosmosDB
+// With this data we can later plot the trends of the tags
+val sinkConfigMap = configMap.-("Collection").+(("Collection", "tags"))
+val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).groupBy("tag").count().sort($"count".desc).writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("complete").options(sinkConfigMap).option("checkpointLocation", "populartagsstreaming1507").start()
+```
