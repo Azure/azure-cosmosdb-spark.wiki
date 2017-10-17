@@ -4,13 +4,13 @@ Below are the results of some Structured Streaming test runs in different scenar
 Partitioned Collection: 100,000 RUs, 50 partitions
 
 ## Apache Spark Configurations
-Azure HDI Clustger: 14 workers (4 cores, 28GB memory), 56 cores, 392GB memory
+Azure HDI Cluster: 14 Standard_D12_v2 workers (4 cores, 28GB memory). 56 cores, 392GB memory in total.
 
-## Change feed scenarios
+## Streaming scenarios
 
 ### Interval count
 - Set up the CosmosDB collection to have various insert load ranging from 10 to 1500 documents/second. 
-- Start a streaming source reading data from the CosmosDB change feed of the collection and use console as the streaming sink.
+- Start a streaming source reading data from the CosmosDB change feed of the collection and use the console as the streaming sink.
 
 ```scala
 import com.microsoft.azure.cosmosdb.spark.schema._
@@ -35,7 +35,7 @@ val query = streamData.withColumn("countcol", streamData.col("id").substr(0, 0))
 ```
 
 #### Observations
-We've noticed that the change feed documents were received correctly for all configurations of insert load. In case of node failures, the connector were able to resume the change feed since the last checkpoint. Below are the highlights from the test run logs.
+We've noticed that the change feed documents were received correctly for all configurations of insert load. In case of node failures, the connector was able to resume the change feed since the last checkpoint. Below are the highlights from the test run logs.
 
 ```
 # Writing 100k documents
