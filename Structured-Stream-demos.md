@@ -169,11 +169,14 @@ import com.microsoft.azure.cosmosdb.spark.config.Config
 import org.codehaus.jackson.map.ObjectMapper
 import com.microsoft.azure.cosmosdb.spark.streaming._
 
+val sourceCollectionName = "SOURCE COLLECTION NAME"
+val sinkCollectionName = "SINK COLLECTION NAME"
+
 val configMap = Map(
 "Endpoint" -> "COSMOSDB ENDPOINT",
 "Masterkey" -> "COSMOSDB MASTER KEY",
 "Database" -> "DATABASE NAME",
-"collection" -> "COLLECTION NAME",
+"Collection" -> sourceCollectionName,
 "ChangeFeedCheckpointLocation" -> "changefeedcheckpointlocation")
 
 val sourceConfigMap = configMap.+(("changefeedqueryname", "Structured Stream replication streaming test"))
@@ -181,7 +184,7 @@ val sourceConfigMap = configMap.+(("changefeedqueryname", "Structured Stream rep
 // Start to read the stream
 var streamData = spark.readStream.format(classOf[CosmosDBSourceProvider].getName).options(sourceConfigMap).load()
 
-val sinkConfigMap = configMap.-("collection").+(("collection", sinkCollection))
+val sinkConfigMap = configMap.-("collection").+(("collection", sinkCollectionName))
 
 // Start the stream writer
 val streamingQueryWriter = streamData.writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("append").options(sinkConfigMap).option("checkpointLocation", "streamingcheckpointlocation")
