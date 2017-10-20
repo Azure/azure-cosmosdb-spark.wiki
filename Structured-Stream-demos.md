@@ -384,4 +384,16 @@ val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).g
 // To do upsert to the sink collection, we can set the 'Upsert' flag in the configuration
 val sinkConfigMap = configMap.-("Collection").+(("Collection", "tags")).+(("Upsert", "true"))
 val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).groupBy("tag").count().sort($"count".desc).writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("complete").options(sinkConfigMap).option("checkpointLocation", "populartagsstreaming1507").start()
+
+// Get the details of user country, and current batch time
+val getCountry = udf((location: String) => {
+    if (location == null) {
+        location
+    } else {
+        val parts = location.split(", ")
+        if (parts.size > 1) parts(1).trim else location.trim
+    }
+})
+val query = streamData.withColumn("country", getCountry($"user.location")).groupBy($"country").count().sort($"count".desc).withColumn("timestamp", lit(Instant.now().toString)).writeStream.outputMode("complete").format("console").start()
+
 ```
