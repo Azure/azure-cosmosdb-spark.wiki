@@ -380,4 +380,8 @@ val streamQuery = streamData.writeStream.format(classOf[CosmosDBSinkProvider].ge
 // With this data we can later plot the trends of the tags
 val sinkConfigMap = configMap.-("Collection").+(("Collection", "tags"))
 val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).groupBy("tag").count().sort($"count".desc).writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("complete").options(sinkConfigMap).option("checkpointLocation", "populartagsstreaming1507").start()
+
+// To do upsert to the sink collection, we can set the 'Upsert' flag in the configuration
+val sinkConfigMap = configMap.-("Collection").+(("Collection", "tags")).+(("Upsert", "true"))
+val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).groupBy("tag").count().sort($"count".desc).writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("complete").options(sinkConfigMap).option("checkpointLocation", "populartagsstreaming1507").start()
 ```
