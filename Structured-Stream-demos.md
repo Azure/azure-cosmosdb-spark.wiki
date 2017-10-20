@@ -338,6 +338,7 @@ only showing top 20 rows
 */
 
 // Get the most popular hashtags table with a timestamp column
+import java.time._
 val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).groupBy("tag").count().sort($"count".desc).withColumn("timestamp", lit(Instant.now().toString)).writeStream.outputMode("complete").format("console").start()
 
 /** Console
