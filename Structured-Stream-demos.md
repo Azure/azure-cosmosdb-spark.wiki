@@ -337,6 +337,40 @@ only showing top 20 rows
 ...
 */
 
+// Get the most popular hashtags table with a timestamp column
+val query = streamData.select(explode($"entities.hashtags.text").alias("tag")).groupBy("tag").count().sort($"count".desc).withColumn("timestamp", lit(Instant.now().toString)).writeStream.outputMode("complete").format("console").start()
+
+/** Console
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++---------------+-----+--------------------+
+|            tag|count|           timestamp|
++---------------+-----+--------------------+
+|        BigData|   65|2017-10-20T00:34:...|
+|            IoT|   39|2017-10-20T00:34:...|
+|      Analytics|   32|2017-10-20T00:34:...|
+|             AI|   30|2017-10-20T00:34:...|
+|  CyberSecurity|   29|2017-10-20T00:34:...|
+|        sensors|   28|2017-10-20T00:34:...|
+|     Industry40|   28|2017-10-20T00:34:...|
+|      SmartCity|   27|2017-10-20T00:34:...|
+|      smartgrid|   27|2017-10-20T00:34:...|
+|             AR|   27|2017-10-20T00:34:...|
+|MachineLearning|   26|2017-10-20T00:34:...|
+|    DataScience|   15|2017-10-20T00:34:...|
+|    datascience|   13|2017-10-20T00:34:...|
+|        bigdata|   12|2017-10-20T00:34:...|
+|          Cloud|    8|2017-10-20T00:34:...|
+|             ML|    7|2017-10-20T00:34:...|
+|   DeepLearning|    7|2017-10-20T00:34:...|
+|     Blockchain|    7|2017-10-20T00:34:...|
+|        Fintech|    6|2017-10-20T00:34:...|
+|           tech|    6|2017-10-20T00:34:...|
++---------------+-----+--------------------+
+only showing top 20 rows
+*/
+
 // Replicate the tweets to another collection
 val sinkConfigMap = configMap.-("Collection").+(("Collection", "tweets_shadow"))
 val streamQuery = streamData.writeStream.format(classOf[CosmosDBSinkProvider].getName).outputMode("append").options(sinkConfigMap).option("checkpointLocation", "streamingCheckpointLocation20171017").start()
