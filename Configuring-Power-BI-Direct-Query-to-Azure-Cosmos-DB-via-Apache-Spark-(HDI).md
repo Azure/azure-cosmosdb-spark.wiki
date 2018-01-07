@@ -20,7 +20,7 @@ The key configuration here is the ability to copy the `azure-cosmosdb-spark` JAR
 
 > Note, these instructions are necessary as we have not yet developed a `script action` to automatically copy the JARs to the head and worker nodes.  We have the item [Create script action to copy the azure-cosmosdb-spark JARs to all HDI head and worker nodes #79](https://github.com/Azure/azure-cosmosdb-spark/issues/79) that once addressed, will minimize the instructions below.
 
-To get the jars, please build the code using `mvn clean package` or you can download them from the [releases folder](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases).  As of this writing, the latest version of the JARS can be found in [azure-cosmosdb-spark-0.0.3_2.0.2_2.11](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases/azure-cosmosdb-spark-0.0.3_2.0.2_2.11).
+To get the jars, please build the code using `mvn clean package` or you can download them from the [releases folder](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases).  As of this writing, the latest version of the JARS can be found in [azure-cosmosdb-spark_2.1.0_2.11-1.0.0](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases/azure-cosmosdb-spark_2.1.0_2.11-1.0.0).
 
 Grab these JARs and be prepared to upload them to your HDI cluster worker nodes.
 
