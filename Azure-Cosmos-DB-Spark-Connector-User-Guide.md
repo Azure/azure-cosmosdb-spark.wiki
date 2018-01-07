@@ -234,7 +234,7 @@ df.show()
 
 Connecting Spark to Cosmos DB using `azure-cosmosdb-spark` are typically for scenarios where:
 
-* You want to use Pytho and/or Scala
+* You want to use Python and/or Scala
 * You have a large amount of data to transfer between Apache Spark and Cosmos DB
 
 
