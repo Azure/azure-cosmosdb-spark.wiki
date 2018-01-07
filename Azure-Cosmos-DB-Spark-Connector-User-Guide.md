@@ -1,18 +1,16 @@
 This project provides a client library that allows Azure Cosmos DB to act as an input source or output sink for Spark jobs.  Fast connectivity between Apache Spark and Azure Cosmos DB accelerates your ability to solve your fast moving Data Sciences problems where your data can be quickly persisted and retrieved using Azure Cosmos DB. With the Spark to Cosmos DB connector, you can more easily solve scenarios including (but not limited to) blazing fast IoT scenarios, update-able columns when performing analytics, push-down predicate filtering, and performing advanced analytics to data sciences against your fast changing data against a geo-replicated managed document store with guaranteed SLAs for consistency, availability, low latency, and throughput.
 
-> This package is experimental and is provided as a technical preview only.
-
 > Note, Official instructions for using the connector are included in the Cosmos DB documentation, in the [Accelerate real-time big-data analytics with the Spark to Cosmos DB connector](https://docs.microsoft.com/azure/documentdb/documentdb-spark-connector) article
 
-> Current Version of Spark Connector: 0.0.3
+> Current Version of Spark Connector: 1.0.0
 
 Officially supported versions:
 
 | ...       | Version |
 | --------- | ------- |
-| Apache Spark     | 2.0+    |
-| Scala     | 2.11    |
-| Azure DocumentDB Java SDK | 1.10.0 |
+| Apache Spark     | 2.0.1, 2.1, 2.2    |
+| Scala     | 2.10, 2.11    |
+| Azure Cosmos DB Java SDK | 1.14.0, 1.15.0 |
  
 This user guide helps you run some simple samples with the python (via `pyDocumentDB`) and scala interface.
 
@@ -73,7 +71,7 @@ As noted in the code snippet:
 
 
 ### Executing Spark Queries via pyDocumentDB
-Below is an examples using the above `Cosmos DB` instance via the specified `read-only` keys.  This code snippet below connects to the `airports.codes` collection (in the DoctorWho account as specified earlier) running a query to extract the airport cities in Washington state. 
+Below is an example using the above `Cosmos DB` instance via the specified `read-only` keys.  This code snippet below connects to the `airports.codes` collection (in the DoctorWho account as specified earlier) running a query to extract the airport cities in Washington state. 
 
 ```
 # Configure Database and Collections
@@ -115,8 +113,6 @@ Connecting Spark to CosmosDB using `pyDocumentDB` are typically for scenarios wh
 
 ## Spark to Cosmos DB Connector
 
-> IMPORTANT: This experimental connector is in public preview
-
 The Spark to Cosmos DB connector that will utilize the [Azure DocumentDB Java SDK](https://github.com/Azure/azure-documentdb-java) will utilize the following flow:
 
 ![](https://github.com/Azure/azure-documentdb-spark/blob/master/docs/images/Azure-DocumentDB-Spark_Connector.png)
@@ -135,26 +131,27 @@ Currently, this connector project uses maven so to build without dependencies, y
 ```
 mvn clean package
 ```
-You can also download the latest versions of the jar within the *releases* folder.
+You can also download the latest versions of the jar within the [releases](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases) folder.  The current version of the Spark connector which you can download directly is [azure-cosmosdb-spark_1.0.0_2.1.0_2.11](https://github.com/Azure/azure-cosmosdb-spark/tree/master/releases/azure-cosmosdb-spark_2.1.0_2.11-1.0.0).
 
 ### Including the Azure DocumentDB Spark JAR
 Prior to executing any code, you will first need to include the Azure DocumentDB Spark JAR.  If you are using the `spark-shell`, then you can include the JAR using the `--jars` option.  
 
 ```
-spark-shell --master $master --jars /$location/azure-documentdb-spark-0.0.3-jar-with-dependencies.jar
+spark-shell --master yarn --jars /$location/azure-cosmosdb-spark_2.1.0_2.11-1.0.0-uber.jar
 ```
 
 or if you want to execute the jar without dependencies:
 
 ```
-spark-shell --master $master --jars /$location/azure-cosmosdb-spark-0.0.3.jar,/$location/azure-documentdb-1.10.0.jar
+spark-shell --master yarn --jars /$location/azure-cosmosdb-spark_2.1.0_2.11-1.0.0.jar,/$location/azure-documentdb-1.14.0.jar,/$location/azure-documentdb-rx-0.9.0-rc2.jar,/$location/json-20140107.jar,/$location/rxjava-1.3.0.jar,/$location/rxnetty-0.4.20.jar 
 ```
 
 If you are using a notebook service such as Azure HDInsight Jupyter notebook service, you can use the `spark magic` commands:
 
 ```
 %%configure
-{ "jars": ["wasb:///example/jars/azure-documentdb-1.10.0.jar","wasb:///example/jars/azure-cosmosdb-spark-0.0.3.jar"],
+{ "name":"Spark-to-Cosmos_DB_Connector", 
+  "jars": ["wasb:///example/jars/1.0.0/azure-cosmosdb-spark_2.1.0_2.11-1.0.0.jar", "wasb:///example/jars/1.0.0/azure-documentdb-1.14.0.jar", "wasb:///example/jars/1.0.0/azure-documentdb-rx-0.9.0-rc2.jar", "wasb:///example/jars/1.0.0/json-20140107.jar", "wasb:///example/jars/1.0.0/rxjava-1.3.0.jar", "wasb:///example/jars/1.0.0/rxnetty-0.4.20.jar"],
   "conf": {
     "spark.jars.excludes": "org.scala-lang:scala-reflect"
    }
@@ -181,7 +178,7 @@ flightsConfig = {
 "SamplingRatio" : "1.0",
 "schema_samplesize" : "1000",
 "query_pagesize" : "2147483647",
-"query_custom" : "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c"
+"query_custom" : "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.origin = 'SEA'"
 }
 
 # Connect via Spark connector to create Spark DataFrame
@@ -204,6 +201,7 @@ val readConfig2 = Config(Map("Endpoint" -> "https://doctorwho.documents.azure.co
 "Database" -> "DepartureDelays",
 "preferredRegions" -> "Central US;East US2;",
 "Collection" -> "flights_pcoll", 
+"query_custom" -> "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.origin = 'SEA'"
 "SamplingRatio" -> "1.0"))
  
 // Create collection connection 
@@ -222,7 +220,7 @@ Below is an example using the above Cosmos DB instance via the specified read-on
 
 ```
 // Queries
-var query = "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.origin = 'SEA'"
+var query = "SELECT c.date, c.delay, c.distance, c.origin, c.destination FROM c WHERE c.destination = 'SFO'"
 val df = spark.sql(query)
 
 // Run DF query (count)
@@ -236,7 +234,7 @@ df.show()
 
 Connecting Spark to Cosmos DB using `azure-cosmosdb-spark` are typically for scenarios where:
 
-* You want to use Scala (we will update it to include a Python wrapper as noted in [Issue 3: Add Python wrapper and examples](https://github.com/Azure/azure-cosmosdb-spark/issues/3)
+* You want to use Pytho and/or Scala
 * You have a large amount of data to transfer between Apache Spark and Cosmos DB
 
 
