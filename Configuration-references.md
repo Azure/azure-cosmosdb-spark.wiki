@@ -33,5 +33,5 @@ Many of the below configurations are passed on to the Java SDK when fetching the
 - `connectionmode`: sets the connection mode that the internal DocumentClient should use to communicate with CosmosDB. The values are `DirectHttps` (default value) and `Gateway`. The `DirectHttps` connection mode routes the requests directly to the CosmosDB partitions and provides some latency advantage.
 - `connectionmaxpoolsize`: sets the value of the connection pool size the internal DocumentClient should use. The default value is 100.
 - `connectionidletimeout`: sets the value of the timeout for idle connections in seconds. The default value is 60.
-- `query_maxretryattemptsonthrottledrequests`: sets the maximum number of retries in the case where the request fails because the Azure CosmosDB database service has applied rate limiting on the client. If not specified, the default value is 9.
-- `query_maxretrywaittimeinseconds`:  sets the maximum retry time in seconds. By default, it is 30 seconds.
+- `query_maxretryattemptsonthrottledrequests`: sets the maximum number of retries in the case where the request fails because the Azure CosmosDB database service has applied rate limiting on the client. If not specified, the default value is 1000 retry attempts.
+- `query_maxretrywaittimeinseconds`:  sets the maximum retry time in seconds. By default, it is 1000 seconds.
