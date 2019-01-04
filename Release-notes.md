@@ -1,4 +1,4 @@
-# Version 1.3.2
+# Version 1.3.3
 
 - Update the bulk executor dependency to be 2.4.1 version which includes fixes and update to dependencies
 - Add support for database throughput collections.
