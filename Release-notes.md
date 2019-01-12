@@ -3,5 +3,5 @@
 - Update the bulk executor dependency to be 2.4.1 version which includes fixes and update to dependencies
 - Add support for database throughput collections.
 - Fix spark sql query folding issue when there is a NOT operator by including brackets around each filter.
-- Change default page size to 1000
+- Change default page size to 1000 when reading from Cosmos DB
 - Fix a bug for reading a null array to read it as empty array
