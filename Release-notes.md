@@ -1,4 +1,8 @@
-# Version 1.3.3
+# Spark 2.4 Version 1.3.4
+- Fix for sql query folding for precedence of AND and OR filters.
+- Bump up the spark version to 2.4.0
+
+# Spark 2.3 Version 1.3.3
 
 - Update the bulk executor dependency to be 2.4.1 version which includes fixes and update to dependencies
 - Add support for database throughput collections.
