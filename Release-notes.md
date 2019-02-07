@@ -1,6 +1,6 @@
 # Spark 2.4 Version 1.3.4
 - Fix for sql query folding for precedence of AND and OR filters.
-- Bump up the spark version to 2.4.0
+- Bump up the spark runtime dependency version to 2.4.0
 
 # Spark 2.3 Version 1.3.3
 
