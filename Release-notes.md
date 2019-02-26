@@ -1,3 +1,6 @@
+# Spark 2.4 Version 1.3.5
+- upgrade cosmos db sdk to 2.1.1
+- upgrade jackson-databind to 2.9.8
 # Spark 2.4 Version 1.3.4
 - Fix for sql query folding for precedence of AND and OR filters.
 - Bump up the spark runtime dependency version to 2.4.0
