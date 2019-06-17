@@ -72,5 +72,5 @@ spark.sql("CREATE VIEW originSEA AS SELECT date, distance, delay, origin, destin
 
 
 # Talk to us
-As noted, this is an *early preview* and we will be updating this document as we optimize the query performance as well as the installation process.  Meanwhile, please do not hesitate to [submit issues](https://github.com/azure/azure-cosmosdb-spark/issues), suggest any PRs, or contact us at [AskCosmosDB@microsoft.com](mailto:askcosmosdb@microsoft.com).
+Please do not hesitate to [submit issues](https://github.com/azure/azure-cosmosdb-spark/issues), suggest any PRs, or contact us at [AskCosmosDB@microsoft.com](mailto:askcosmosdb@microsoft.com).
 
