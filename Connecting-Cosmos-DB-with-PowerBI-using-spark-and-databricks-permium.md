@@ -66,9 +66,7 @@ Based on the initial tests, here are some quick tips:
 
 ```
 spark.sql("CREATE VIEW originSEA AS SELECT date, distance, delay, origin, destination FROM flights WHERE origin = 'SEA'")
-```
-
-* Due to the spikiness of Power BI queries, you may want to enable [Azure Cosmos DB RU per minute pricing](https://docs.microsoft.com/en-us/azure/cosmos-db/request-units-per-minute). 
+``` 
 
 
 # Talk to us
