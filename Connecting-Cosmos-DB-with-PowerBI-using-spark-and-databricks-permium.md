@@ -54,7 +54,7 @@ spark.sql("select destination, count(1) from flights where origin = 'SEA' group 
 ```
 
 ## Connect Power BI to Spark
-Now, you can connect Power BI to Spark as noted in the instructions [Apache Spark BI using data visualization tools with Azure Databricks](https://docs.azuredatabricks.net/user-guide/bi/power-bi.htmls).
+Now, you can connect Power BI to Spark as noted in the instructions [Apache Spark BI using data visualization tools with Azure Databricks](https://docs.azuredatabricks.net/user-guide/bi/power-bi.html).
 
 The only difference is now you will connect to a table (such as `flights` above) where its underlying source is an Azure Cosmos DB query.
 
