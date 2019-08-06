@@ -1,3 +1,7 @@
+# Spark 2.4 Version 1.4.0
+- Add support for resource token based initialization
+- Fix streaming error handling during partition split
+- Upgrade Cosmos DB SDK to 2.4.1, BulkExecutor to 2.5.0 (with various bug fixes)
 # Spark 2.4 Version 1.3.5
 - upgrade cosmos db sdk to 2.1.1
 - upgrade jackson-databind to 2.9.8
