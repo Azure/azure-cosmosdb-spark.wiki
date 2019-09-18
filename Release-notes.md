@@ -1,3 +1,7 @@
+# Spark 2.4 Version 1.4.1
+- Fix client re-initialization and fix async connection with Direct Mode
+- Shade various libraries to support streaming in Azure Databricks via Maven co-ordinates
+
 # Spark 2.4 Version 1.4.0
 - Add support for resource token based initialization
 - Fix streaming error handling during partition split
