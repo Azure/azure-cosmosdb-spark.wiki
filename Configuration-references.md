@@ -28,8 +28,15 @@ Many of the below configurations are passed on to the Java SDK when fetching the
 - `WritingBatchSize`: an integer string indicating the batch size to use when writing to CosmosDB collection. The connector sends createDocument/upsertDocument requests asynchronously in batch. The larger the batch size the more throughput we can achieve, as long as the cluster resources are available. On the other hand, specify a smaller number batch size to limit the rate and RU consumption. By default, writing batch size is 500.
 - `Upsert`: a boolean value string indicating whether upsertDocument should be used instead of CreateDocument when writing to CosmosDB collection.
 
-## Connection settings
+## Streaming Writes - retry policy settings [Only available in version >= 2.1.0 of the Spark connector]
+- `writestreamretrypolicy.kind`: Defines the retry policy kind that should be used for writes in structured streaming mode. The default value "NoRetries" means that only the retries in the SDK for 429-Throttling are applied - no additional retries are initiated by the Spark connector. "NoRetries" is the default behavior to keep the behavior consistent with previous versions of the Spark connector. "Default" means that additional retries will be initiated by the spark connector and the writestreamretrypolicy.* settings below will be used to configure the applicable retry policy.
+- `writestreamretrypolicy.maxtransientretrycount`: The maximum number of retry-attempts for transient errors - if either the retry count or duration is exceeded retries will be stopped and the message is treated as poison message.
+- `writestreamretrypolicy.maxtransientretrydelayinms`: The maximum duration of retry-attempts for transient errors in milliseconds - if either the retry count or duration is exceeded retries will be stopped and the message is treated as poison message.
+- `writestreamretrypolicy.maxtransientretrydelayinms`: The maximum delay between retry-attempts for transient errors in milliseconds - The actual delay will be a random value between 1 and `writestreamretrypolicy.maxtransientretrydelayinms`.
+- `writestreamretrypolicy.poisonmessagelocation`: Any documents resulting in non-transient errors or exceeding the retry limits above will be treated as poison messages and persisted in this location to be able to make progress without loosing the data that hasn't been ingested successfully.
+- `writestreamretrypolicy.treatunknownexceptionsastransient`: A flag [true|false] indicating whether exceptions not well known by the spark connector are treated as transient errors (resulting in retries according to the limits above being applied) or not.
 
+## Connection settings
 - `connectionmode`: sets the connection mode that the internal DocumentClient should use to communicate with CosmosDB. The values are `DirectHttps` (default value) and `Gateway`. The `DirectHttps` connection mode routes the requests directly to the CosmosDB partitions and provides some latency advantage.
 - `connectionmaxpoolsize`: sets the value of the connection pool size the internal DocumentClient should use. The default value is 100.
 - `connectionidletimeout`: sets the value of the timeout for idle connections in seconds. The default value is 60.
