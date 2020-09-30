@@ -11,6 +11,7 @@ Configuration and Setup
 
 Troubleshooting
 * [Using Cosmos DB Aggregates](https://github.com/Azure/azure-documentdb-spark/wiki/Troubleshooting:-Using-Cosmos-DB-Aggregates)
+* [Extracting verbose logs from Databricks](https://github.com/Azure/azure-cosmosdb-spark/wiki/Troubleshooting:-Extracting-verbose-logs-of-the-Cosmos-DB-OLTP-Spark-connector-from-Databricks)
 * [Known Issues](https://github.com/Azure/azure-cosmosdb-spark/wiki/Known-Issues)
 
 Performance 
