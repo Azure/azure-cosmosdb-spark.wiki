@@ -13,7 +13,7 @@ import com.microsoft.azure.cosmosdb.spark.config.Config
 
 // Connect to Cosmos DB Database
 val readConfig2 = Config(Map("Endpoint" -> "https://doctorwho.documents.azure.com:443/",
-"Masterkey" -> "le1n99i1w5l7uvokJs3RT5ZAH8dc3ql7lx2CG0h0kK4lVWPkQnwpRLyAN0nwS1z4Cyd1lJgvGUfMWR3v8vkXKA==",
+"Masterkey" -> "<YourMasterKey>",
 "Database" -> "DepartureDelays",
 "preferredRegions" -> "Central US;East US 2;",
 "Collection" -> "flights_pcoll", 
