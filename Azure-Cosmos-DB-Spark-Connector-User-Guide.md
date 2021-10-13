@@ -59,7 +59,7 @@ connectionPolicy.PreferredLocations = ["Central US", "East US 2", "Southeast Asi
 
 
 # Set keys to connect to Cosmos DB 
-masterKey = 'SPSVkSfA7f6vMgMvnYdzc1MaWb65v4VQNcI2Tp1WfSP2vtgmAwGXEPcxoYra5QBHHyjDGYuHKSkguHIz1vvmWQ==' 
+masterKey = '<YourMasterKey>' 
 host = 'https://doctorwho.documents.azure.com:443/'
 client = document_client.DocumentClient(host, {'masterKey': masterKey}, connectionPolicy)
 ```
@@ -171,7 +171,7 @@ Below is a code snippet on how to use `azure-cosmosdb-spark` within a Spark cont
 # Base Configuration
 flightsConfig = {
 "Endpoint" : "https://doctorwho.documents.azure.com:443/",
-"Masterkey" : "le1n99i1w5l7uvokJs3RT5ZAH8dc3ql7lx2CG0h0kK4lVWPkQnwpRLyAN0nwS1z4Cyd1lJgvGUfMWR3v8vkXKA==",
+"Masterkey" : "<YourMasterKey>",
 "Database" : "DepartureDelays",
 "preferredRegions" : "Central US;East US2",
 "Collection" : "flights_pcoll", 
@@ -197,7 +197,7 @@ import com.microsoft.azure.cosmosdb.spark.config.Config
 
 // Configure connection to your collection
 val readConfig2 = Config(Map("Endpoint" -> "https://doctorwho.documents.azure.com:443/",
-"Masterkey" -> "le1n99i1w5l7uvokJs3RT5ZAH8dc3ql7lx2CG0h0kK4lVWPkQnwpRLyAN0nwS1z4Cyd1lJgvGUfMWR3v8vkXKA==",
+"Masterkey" -> "<YourMasterKey>",
 "Database" -> "DepartureDelays",
 "preferredRegions" -> "Central US;East US2;",
 "Collection" -> "flights_pcoll", 
